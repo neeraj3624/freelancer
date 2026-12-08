@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Lance | The Global AI Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Essential for mobile: prevents side-scrolling wobble */
+        html, body { overflow-x: hidden; width: 100%; position: relative; }
+        
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .gradient-text { background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        /* Responsive Blobs */
+        .blob { position: absolute; width: 300px; height: 300px; background: rgba(59, 130, 246, 0.15); filter: blur(80px); border-radius: 50%; z-index: -1; }
+        @media (min-width: 768px) { .blob { width: 500px; height: 500px; } }
+        
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .animate-marquee { display: flex; width: max-content; animation: marquee 20s linear infinite; }
+    </style>
+</head>
+<body class="bg-[#020617] text-slate-200 font-sans antialiased">
+
+    <nav class="fixed w-full z-50 border-b border-white/5 bg-[#020617]/80 backdrop-blur-md py-4 px-4 md:px-16 flex justify-between items-center">
+        <div class="text-xl md:text-2xl font-black tracking-tighter text-white italic">
+            <a th:href="@{/}">AI-LANCE</a>
+            <span class="text-blue-500">.</span>
+        </div>
+        <div class="hidden lg:flex gap-10 items-center text-sm uppercase tracking-widest font-semibold">
+            <a href="#how-it-works" class="hover:text-blue-400 transition">How it Works</a>
+            <a href="#stats" class="hover:text-blue-400 transition">Our Impact</a>
+            <a href="#why-us" class="hover:text-blue-400 transition">Security</a>
+        </div>
+        <div class="flex gap-2 md:gap-4">
+			<a th:href="@{/login}" 
+			   class="px-4 py-2 md:px-6 md:py-2 rounded-lg bg-blue-600/10 border border-blue-500/20 text-white text-[10px] md:text-sm font-bold hover:bg-blue-600 transition inline-block">
+			   Login </a>
+			<a href="/register"
+			   class="px-4 py-2 md:px-6 md:py-2 rounded-lg bg-blue-600 text-white text-[10px] md:text-sm font-bold hover:bg-blue-500 shadow-lg shadow-blue-600/20 transition inline-block">
+			   Get Started
+			</a>        
+	    </div>
+    </nav>
+
+    <section class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 overflow-hidden">
+        <div class="blob -top-20 -left-20"></div>
+        <div class="blob bottom-0 -right-20" style="background: rgba(139, 92, 246, 0.1);"></div>
+        
+        <div class="max-w-5xl z-10 pt-20">
+            <h1 class="text-4xl sm:text-6xl md:text-9xl font-black text-white mb-8 leading-[1.1] md:leading-[0.9]">
+                Hire the <span class="gradient-text">Top 1%</span> <br class="hidden md:block">AI Developers.
+            </h1>
+            <p class="text-slate-400 text-base md:text-2xl mb-12 max-w-3xl mx-auto leading-relaxed">
+                Skip the vetting. Our AI-driven platform matches world-class developers with visionary companies in seconds.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 md:gap-6">
+                <a href="#" class="px-10 py-5 bg-white text-black font-black rounded-2xl hover:scale-105 transition active:scale-95 text-sm md:text-base">I WANT TO HIRE</a>
+                <a href="#" class="px-10 py-5 glass font-black rounded-2xl hover:bg-white/10 transition active:scale-95 text-sm md:text-base">I WANT TO WORK</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="py-8 md:py-10 border-y border-white/5 bg-white/[0.01] overflow-hidden">
+        <div class="animate-marquee gap-10 md:gap-20 items-center">
+            <span class="text-xl md:text-3xl font-bold opacity-20 grayscale px-10">GOOGLE</span>
+            <span class="text-xl md:text-3xl font-bold opacity-20 grayscale px-10">OPENAI</span>
+            <span class="text-xl md:text-3xl font-bold opacity-20 grayscale px-10">META</span>
+            <span class="text-xl md:text-3xl font-bold opacity-20 grayscale px-10">MICROSOFT</span>
+            <span class="text-xl md:text-3xl font-bold opacity-20 grayscale px-10">NVIDIA</span>
+            <span class="text-xl md:text-3xl font-bold opacity-20 grayscale px-10">GOOGLE</span>
+            <span class="text-xl md:text-3xl font-bold opacity-20 grayscale px-10">OPENAI</span>
+            <span class="text-xl md:text-3xl font-bold opacity-20 grayscale px-10">META</span>
+        </div>
+    </div>
+
+    <section id="stats" class="py-20 md:py-32 px-6 relative overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] md:w-[800px] h-[300px] bg-blue-600/10 blur-[120px] rounded-full -z-10"></div>
+
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+                
+                <div class="group relative p-1 rounded-2xl transition-all duration-500 hover:scale-105">
+                    <div class="relative bg-slate-900/80 backdrop-blur-xl p-8 md:p-10 rounded-2xl border border-white/10 text-center h-full">
+                        <div class="text-4xl md:text-5xl font-black text-white mb-3 flex justify-center items-baseline gap-1">
+                            <span class="counter" data-target="12">0</span><span>k+</span>
+                        </div>
+                        <div class="text-blue-400 uppercase tracking-[0.2em] text-[10px] md:text-xs font-bold">Total Clients</div>
+                        <div class="mt-4 h-1 w-0 bg-blue-500 mx-auto transition-all duration-1000 group-hover:w-full rounded-full"></div>
+                    </div>
+                </div>
+
+                <div class="group relative p-1 rounded-2xl transition-all duration-500 hover:scale-105">
+                    <div class="relative bg-slate-900/80 backdrop-blur-xl p-8 md:p-10 rounded-2xl border border-white/10 text-center h-full">
+                        <div class="text-4xl md:text-5xl font-black text-white mb-3 flex justify-center items-baseline gap-1">
+                            <span class="counter" data-target="45">0</span><span>k+</span>
+                        </div>
+                        <div class="text-purple-400 uppercase tracking-[0.2em] text-[10px] md:text-xs font-bold">AI Developers</div>
+                        <div class="mt-4 h-1 w-0 bg-purple-500 mx-auto transition-all duration-1000 group-hover:w-full rounded-full"></div>
+                    </div>
+                </div>
+
+                <div class="group relative p-1 rounded-2xl transition-all duration-500 hover:scale-105">
+                    <div class="relative bg-slate-900/80 backdrop-blur-xl p-8 md:p-10 rounded-2xl border border-white/10 text-center h-full">
+                        <div class="text-4xl md:text-5xl font-black text-white mb-3 flex justify-center items-baseline gap-1">
+                            <span class="counter" data-target="98">0</span><span>%</span>
+                        </div>
+                        <div class="text-pink-400 uppercase tracking-[0.2em] text-[10px] md:text-xs font-bold">Success Rate</div>
+                        <div class="mt-4 h-1 w-0 bg-pink-500 mx-auto transition-all duration-1000 group-hover:w-full rounded-full"></div>
+                    </div>
+                </div>
+
+                <div class="group relative p-1 rounded-2xl transition-all duration-500 hover:scale-105">
+                    <div class="relative bg-slate-900/80 backdrop-blur-xl p-8 md:p-10 rounded-2xl border border-white/10 text-center h-full">
+                        <div class="text-4xl md:text-5xl font-black text-white mb-3 flex justify-center items-baseline gap-1">
+                            <span>$</span><span class="counter" data-target="4">0</span><span>M+</span>
+                        </div>
+                        <div class="text-green-400 uppercase tracking-[0.2em] text-[10px] md:text-xs font-bold">Paid to Devs</div>
+                        <div class="mt-4 h-1 w-0 bg-green-500 mx-auto transition-all duration-1000 group-hover:w-full rounded-full"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="py-20 md:py-32 bg-[#020617] relative overflow-hidden">
+    
+    <svg class="hidden lg:block absolute top-1/2 left-0 w-full h-24 -z-0 opacity-20" viewBox="0 0 1200 100" fill="none">
+        <path d="M0 50 C 300 50, 300 50, 600 50 C 900 50, 900 50, 1200 50" stroke="url(#grad)" stroke-width="4" stroke-dasharray="10 10" class="animate-pulse" />
+        <defs>
+            <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#a855f7;stop-opacity:1" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-16 md:mb-24">
+            <h2 class="text-4xl md:text-7xl font-black text-white mb-6 tracking-tight">The AI-Lance <span class="gradient-text">Engine</span></h2>
+            <p class="text-slate-500 text-base md:text-lg">Seamlessly bridging the gap between imagination and execution.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+            
+            <div class="group relative pt-16 p-8 rounded-[2.5rem] border border-white/5 bg-slate-900/40 backdrop-blur-md hover:bg-slate-800/60 transition-all duration-500 hover:-translate-y-4">
+                <div class="absolute -top-10 left-10 w-20 h-20 bg-blue-600 rounded-3xl flex items-center justify-center text-3xl font-black shadow-[0_0_30px_rgba(59,130,246,0.5)] rotate-12 group-hover:rotate-0 transition-transform duration-500">
+                    01
+                </div>
+                <div class="space-y-4">
+                    <h3 class="text-2xl font-bold text-white group-hover:text-blue-400 transition-colors">Post Your Vision</h3>
+                    <p class="text-slate-400 leading-relaxed text-sm md:text-base">
+                        Input your project details. Our <span class="text-blue-400 font-mono">Neural Parser</span> analyzes requirements to generate a precise technical scope.
+                    </p>
+                </div>
+            </div>
+
+            <div class="group relative pt-16 p-8 rounded-[2.5rem] border border-white/5 bg-slate-900/40 backdrop-blur-md hover:bg-slate-800/60 transition-all duration-500 hover:-translate-y-4">
+                <div class="absolute -top-10 left-10 w-20 h-20 bg-purple-600 rounded-3xl flex items-center justify-center text-3xl font-black shadow-[0_0_30px_rgba(168,85,247,0.5)] -rotate-12 group-hover:rotate-0 transition-transform duration-500">
+                    02
+                </div>
+                <div class="space-y-4">
+                    <h3 class="text-2xl font-bold text-white group-hover:text-purple-400 transition-colors">Smart Match</h3>
+                    <p class="text-slate-400 leading-relaxed text-sm md:text-base">
+                        Our algorithm cross-references <span class="text-purple-400 font-mono">50+ data points</span> to match you with developers who have solved similar problems.
+                    </p>
+                </div>
+            </div>
+
+            <div class="group relative pt-16 p-8 rounded-[2.5rem] border border-white/5 bg-slate-900/40 backdrop-blur-md hover:bg-slate-800/60 transition-all duration-500 hover:-translate-y-4">
+                <div class="absolute -top-10 left-10 w-20 h-20 bg-pink-600 rounded-3xl flex items-center justify-center text-3xl font-black shadow-[0_0_30px_rgba(236,72,153,0.5)] rotate-6 group-hover:rotate-0 transition-transform duration-500">
+                    03
+                </div>
+                <div class="space-y-4">
+                    <h3 class="text-2xl font-bold text-white group-hover:text-pink-400 transition-colors">Escrow Secured</h3>
+                    <p class="text-slate-400 leading-relaxed text-sm md:text-base">
+                        Execute with peace of mind. Payments are locked in <span class="text-pink-400 font-mono">Smart Escrow</span> and released upon milestone verification.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <section id="why-us" class="py-20 md:py-32 px-4 md:px-6 bg-[#010413]">
+    <div class="max-w-7xl mx-auto glass rounded-[2.5rem] md:rounded-[4rem] p-8 md:p-20 relative overflow-hidden group">
+        
+        <div class="absolute -bottom-32 -right-32 w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-purple-600/10 blur-[150px] rounded-full group-hover:bg-purple-600/20 transition-all duration-1000"></div>
+
+        <div class="flex flex-col xl:flex-row items-center gap-12 md:gap-20 relative z-10">
+            
+            <div class="flex-1 w-full space-y-12">
+                <div class="max-w-xl">
+                    <span class="text-blue-500 font-bold tracking-[0.4em] text-[10px] uppercase mb-4 block">ZERO-TRUST PROTOCOL</span>
+                    <h2 class="text-4xl md:text-7xl font-black text-white mb-6 leading-tight tracking-tighter">Your Assets,<br> Unbreachable.</h2>
+                    <p class="text-slate-500 text-sm md:text-lg">We’ve engineered a military-grade security stack powered by AI to ensure absolute integrity in every transaction.</p>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="group/card relative p-6 bg-slate-900/50 rounded-3xl border border-white/5 flex flex-col sm:flex-row gap-6 items-center transition-all duration-500 hover:bg-slate-900">
+                        <div class="w-16 h-16 md:w-24 md:h-24 rounded-2xl overflow-hidden border-2 border-white/10 shrink-0 group-hover/card:border-blue-500/50 transition-colors">
+                            <img th:src="@{/images/security1.png}" alt="Biometric Verification" class="w-full h-full object-cover grayscale group-hover/card:grayscale-0 transition-all duration-500">
+                        </div>
+                        <div class="space-y-1 text-center sm:text-left">
+                            <div class="flex flex-col sm:flex-row items-center gap-3">
+                                <i class="fas fa-fingerprint text-blue-500 text-xl"></i>
+                                <h4 class="font-bold text-lg md:text-xl text-white">AI-Identity Verification</h4>
+                            </div>
+                            <p class="text-slate-400 text-xs md:text-sm">Deep learning algorithms analyze biometric data points for instant identity confirmation.</p>
+                        </div>
+                    </div>
+
+                    <div class="group/card relative p-6 bg-slate-900/50 rounded-3xl border border-white/5 flex flex-col sm:flex-row gap-6 items-center transition-all duration-500 hover:bg-slate-900">
+                        <div class="w-16 h-16 md:w-24 md:h-24 rounded-2xl overflow-hidden border-2 border-white/10 shrink-0 group-hover/card:border-purple-500/50 transition-colors">
+                            <img th:src="@{/images/security2.png}"  alt="End-to-End Encryption" class="w-full h-full object-cover grayscale group-hover/card:grayscale-0 transition-all duration-500">
+                        </div>
+                        <div class="space-y-1 text-center sm:text-left">
+                            <div class="flex flex-col sm:flex-row items-center gap-3">
+                                <i class="fas fa-network-wired text-purple-500 text-xl"></i>
+                                <h4 class="font-bold text-lg md:text-xl text-white">Quantum Encryption</h4>
+                            </div>
+                            <p class="text-slate-400 text-xs md:text-sm">All repository access and chat logs are fortified with AES-256 E2E encryption.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex-1 w-full flex justify-center relative min-h-[300px] md:min-h-[400px]">
+                <div class="absolute inset-0 flex items-center justify-center p-6 bg-black rounded-[2.5rem] md:rounded-[3rem] border border-blue-900/50 shadow-[0_0_60px_rgba(59,130,246,0.2)] overflow-hidden">
+                    <svg viewBox="0 0 100 100" class="w-full h-auto max-w-[200px] md:max-w-[300px]">
+                        <defs>
+                            <radialGradient id="dotGrad" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:0" />
+                            </radialGradient>
+                        </defs>
+                        <line x1="10" y1="50" x2="50" y2="10" stroke="#3b82f6" stroke-width="0.5" class="animate-pulse" />
+                        <line x1="10" y1="50" x2="50" y2="90" stroke="#3b82f6" stroke-width="0.5" class="animate-pulse" />
+                        <line x1="90" y1="50" x2="50" y2="10" stroke="#a855f7" stroke-width="0.5" class="animate-pulse" />
+                        <line x1="90" y1="50" x2="50" y2="90" stroke="#a855f7" stroke-width="0.5" class="animate-pulse" />
+                        <circle cx="50" cy="50" r="10" fill="black" stroke="white" stroke-width="0.5" />
+                        <path d="M50 45 L54 47 L54 53 L50 55 L46 53 L46 47 Z" fill="white" />
+                    </svg>
+                    
+                    <div class="absolute bottom-4 md:bottom-6 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full border border-blue-500/30 bg-blue-900/50 flex gap-2 items-center whitespace-nowrap">
+                        <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                        <span class="text-[8px] md:text-xs font-mono text-blue-300 uppercase tracking-tighter">THREAT SCAN: 0.00ms</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <footer class="relative bg-[#020617] pt-20 md:pt-24 pb-12 px-6 md:px-16 border-t border-white/5 overflow-hidden">
+    
+    <div class="absolute top-0 left-1/4 w-1/2 h-px bg-gradient-to-r from-transparent via-blue-500/50 to-transparent"></div>
+
+    <div class="max-w-7xl mx-auto">
+        <div class="glass rounded-[2rem] md:rounded-[3rem] p-8 md:p-12 mb-20 flex flex-col md:flex-row items-center justify-between gap-8 border border-white/10 bg-gradient-to-r from-slate-900/50 to-blue-900/10">
+            <div class="text-center md:text-left">
+                <h3 class="text-2xl md:text-3xl font-bold text-white mb-2">Ready to deploy your AI vision?</h3>
+                <p class="text-slate-400 text-sm md:text-base">Join 50,000+ developers and companies building the future.</p>
+            </div>
+            <div class="w-full md:w-auto">
+                <button class="w-full px-8 py-4 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-2xl transition shadow-lg shadow-blue-600/20">Get Started Now</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-16 mb-20">
+            <div class="lg:col-span-4">
+                <div class="text-3xl font-black text-white italic mb-6 tracking-tighter">
+                    AI-LANCE<span class="text-blue-500">.</span>
+                </div>
+                <p class="text-slate-500 mb-8 leading-relaxed text-sm max-w-xs">
+                    The intelligence-driven marketplace. We don't just connect people; we architect the future.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:text-blue-400 transition-all"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:text-blue-400 transition-all"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:text-blue-400 transition-all"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-2">
+                <h5 class="text-white font-bold text-xs uppercase tracking-widest mb-8">Platform</h5>
+                <ul class="space-y-4 text-slate-500 text-sm">
+                    <li><a href="#" class="hover:text-blue-400 transition-colors">Hire AI Devs</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition-colors">Opportunities</a></li>
+                </ul>
+            </div>
+
+            <div class="lg:col-span-2">
+                <h5 class="text-white font-bold text-xs uppercase tracking-widest mb-8">Ecosystem</h5>
+                <ul class="space-y-4 text-slate-500 text-sm">
+                    <li><a href="#" class="hover:text-blue-400 transition-colors">Community</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition-colors">Documentation</a></li>
+                </ul>
+            </div>
+
+            <div class="lg:col-span-4">
+                <h5 class="text-white font-bold text-xs uppercase tracking-widest mb-8">Newsletter</h5>
+                <form class="flex flex-col sm:flex-row gap-3">
+                    <input type="email" placeholder="Email Address" class="flex-1 bg-white/5 border border-white/10 rounded-xl py-4 px-6 text-sm focus:outline-none focus:border-blue-500 transition-colors">
+                    <button class="bg-white text-black px-6 py-4 rounded-xl text-[10px] font-bold hover:bg-blue-400 transition-colors">SUBSCRIBE</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex flex-wrap justify-center items-center gap-4 text-[8px] md:text-[10px] font-mono text-slate-600 uppercase tracking-[0.2em]">
+                <span>&copy; 2026 AI-LANCE PLATFORM</span>
+                <span class="hidden md:block">|</span>
+                <a href="#" class="hover:text-white transition">Privacy Architecture</a>
+                <span class="hidden md:block">|</span>
+                <a href="#" class="hover:text-white transition">Terms of Service</a>
+            </div>
+            
+            <div class="px-4 py-2 rounded-full bg-green-500/5 border border-green-500/20 flex items-center gap-3">
+                <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                <span class="text-[10px] font-bold text-green-500 uppercase tracking-widest">All Systems Operational</span>
+            </div>
+        </div>
+
+        <div class="mt-12 text-center">
+            <div class="inline-block text-[10px] font-bold text-slate-800 tracking-[0.6em] md:tracking-[0.8em] uppercase border-b border-white/5 pb-2">
+                Designed & Developed by Tech Tamasha with Jatin
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+<script>
+    const counters = document.querySelectorAll('.counter');
+    const speed = 50; 
+
+    const startCounters = () => {
+        counters.forEach(counter => {
+            const updateCount = () => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const inc = target / speed;
+
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + inc);
+                    setTimeout(updateCount, 40);
+                } else {
+                    counter.innerText = target;
+                }
+            };
+            updateCount();
+        });
+    };
+
+    const statsSection = document.querySelector('#stats');
+    const statsObserver = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+            startCounters();
+            statsObserver.unobserve(statsSection);
+        }
+    }, { threshold: 0.5 });
+
+    statsObserver.observe(statsSection);
+
+    // Scroll Reveal Animation
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = 1;
+                entry.target.style.transform = "translateY(0)";
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('section').forEach(el => {
+        el.style.opacity = 0;
+        el.style.transform = "translateY(40px)";
+        el.style.transition = "all 0.8s cubic-bezier(0.22, 1, 0.36, 1)";
+        revealObserver.observe(el);
+    });
+</script>
+
+</body>
+</html>

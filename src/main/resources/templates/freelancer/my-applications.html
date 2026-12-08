@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications | Vortex AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+    /* 🎨 Theme Animations */
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+.shimmer-text {
+    background: linear-gradient(90deg, #1e293b 25%, #3b82f6 50%, #1e293b 75%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s linear infinite;
+}
+
+/* Minimalist Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+/* Nexus Card (aligned with your system) */
+.nexus-card {
+    background: #ffffff;
+    border: 1px solid #f1f5f9;
+    border-color: #cbd5e1;
+    border-radius: 2.5rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+}
+
+/* ✨ TABLE IMPROVEMENTS */
+.table-row-hover {
+    background: white;
+    transition: all 0.3s ease;
+}
+
+/* subtle separator line between rows */
+.table-row-hover td {
+    border-bottom: 1px solid #f1f5f9;
+}
+
+/* remove last row border */
+.table-row-hover:last-child td {
+}
+
+/* smooth text highlight */
+.table-row-hover:hover td {
+    border-bottom-color: rgb(192, 192, 192);
+}
+    </style>
+</head>
+
+<body class="bg-[#f8fafc] text-slate-900 font-sans min-h-screen flex selection:bg-blue-100">
+
+    <div th:replace="~{fragments/dev-sidebar :: devSidebar}"></div>
+    <div th:replace="~{fragments/dev-sidebar :: topNav}"></div>
+
+    <main class="flex-1 lg:ml-64 p-6 md:p-12 pt-28 space-y-12 mt-7 flex flex-col items-center">
+        
+        <div class="w-full max-w-6xl space-y-10 animate-[fadeIn_0.5s_ease-out]">
+            
+            <header class="flex flex-col items-center text-center">
+                <h1 class="text-4xl font-black tracking-tighter shimmer-text uppercase italic">Application Nexus</h1>
+                <p class="text-slate-500 font-medium mt-1 uppercase tracking-widest text-[10px]">Transmission History & Status Tracking</p>
+            </header>
+
+            <div class="nexus-card rounded-[2.5rem] border border-slate-100 shadow-xl shadow-slate-400/60 overflow-hidden p-2 ">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left border-separate border-spacing-y-2">
+                        <thead class="text-slate-400 uppercase text-[10px] tracking-[0.2em] font-black">
+                            <tr>
+                                <th class="px-6 py-4 text-center">Node</th>
+                                <th class="px-8 py-4">Deployment Details</th>
+                                <th class="px-6 py-4 text-center">Timestamp</th>
+                                <th class="px-6 py-4 text-center">Bid Value</th>
+                                <th class="px-6 py-4 text-center">Sync Status</th>
+                                <th class="px-8 py-4 text-right">Operation</th>
+                            </tr>
+                        </thead>
+                        <tbody class="space-y-4">
+<tr th:each="app, iStat : ${applications}" 
+    class="table-row-hover group">                                <td class="px-6 py-6 text-center text-xs text-slate-400 font-mono bg-slate-50/50 rounded-l-3xl group-hover:text-blue-600 transition-colors"
+                                    th:text="${#numbers.formatInteger(iStat.index + 1, 2)}">
+                                    01
+                                </td>
+                                
+                                <td class="px-8 py-6">
+                                    <div class="flex flex-col">
+                                        <span class="text-slate-800 font-black text-base tracking-tight group-hover:text-blue-600 transition-all" 
+                                              th:text="${app.project.title}">Project Title</span>
+                                        <span class="text-[10px] text-slate-400 flex items-center gap-2 mt-1 uppercase font-bold tracking-widest">
+                                            <i class="fas fa-link text-[8px] text-blue-500"></i>
+                                            <span th:text="${app.project.owner.name}">Client Name</span>
+                                        </span>
+                                    </div>
+                                </td>
+
+                                <td class="px-6 py-6 text-center">
+                                    <span class="font-bold text-[10px] text-slate-600 uppercase tracking-tighter" 
+                                          th:text="${#temporals.format(app.appliedAt, 'dd MMM yyyy')}">
+                                        12 OCT 2023
+                                    </span>
+                                </td>
+
+                                <td class="px-6 py-6 text-center">
+                                    <span class="text-slate-900 font-black text-sm tracking-tighter" 
+                                          th:text="${'$' + #numbers.formatDecimal(app.bidAmount, 0, 'COMMA', 2, 'POINT')}">
+                                        $500.00
+                                    </span>
+                                </td>
+
+                                <td class="px-6 py-6">
+                                    <div class="flex justify-center">
+                                        <span th:classappend="${
+                                            app.status == 'PENDING' ? 'bg-amber-50 text-amber-600 border-amber-100' : 
+                                            app.status == 'ACCEPTED' ? 'bg-emerald-50 text-emerald-600 border-emerald-100' : 
+                                            'bg-red-50 text-red-600 border-red-100'}"
+                                            class="px-4 py-1.5 rounded-xl text-[9px] font-black uppercase tracking-widest border shadow-sm">
+                                            <i class="fas fa-circle text-[6px] mr-2 align-middle animate-pulse"></i>
+                                            <span th:text="${app.status}">Pending</span>
+                                        </span>
+                                    </div>
+                                </td>
+
+                                <td class="px-8 py-6 text-right rounded-r-3xl">
+                                    <a th:href="@{projects/{id}(id=${app.project.id})}" 
+                                       class="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-900 text-white font-black rounded-xl hover:bg-blue-600 transition-all text-[9px] uppercase tracking-[0.2em] shadow-lg shadow-slate-200 group-hover:shadow-blue-100">
+                                        Inspect
+                                        <i class="fas fa-arrow-right text-[8px] transform group-hover:translate-x-1 transition-transform"></i>
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr th:if="${#lists.isEmpty(applications)}">
+                                <td colspan="6" class="py-24 text-center rounded-[2rem] bg-slate-50/30 border border-dashed border-slate-200">
+                                    <div class="flex flex-col items-center">
+                                        <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-xl shadow-slate-200 mb-6">
+                                            <i class="fas fa-paper-plane text-slate-300 text-2xl"></i>
+                                        </div>
+                                        <p class="uppercase tracking-[0.3em] text-[10px] font-black text-slate-400 mb-4">No Signal Transmissions Detected</p>
+                                        <a href="/projects" class="px-6 py-3 bg-white border border-slate-100 rounded-xl text-[9px] font-black text-blue-600 uppercase tracking-widest hover:bg-blue-600 hover:text-white transition-all shadow-sm">
+                                            Browse Open Nodes
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <footer class="pt-10 flex flex-col items-center">
+                <div class="h-px w-24 bg-slate-200 mb-4"></div>
+                <p class="text-[9px] font-black text-slate-300 uppercase tracking-[0.5em]">Nexus Core // System Synchronized</p>
+            </footer>
+        </div>
+    </main>
+
+    <script th:src="@{/js/sidebar.js}"></script>
+</body>
+</html>

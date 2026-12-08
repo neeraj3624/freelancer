@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Proposal | Vortex AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Modern Minimalist Scrollbar */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-flow { animation: slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+        /* Light Glassmorphism */
+        .glass-panel {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+        
+        .form-input {
+            background: #f1f5f9 !important;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            background: #ffffff !important;
+            border-color: #3b82f6 !important;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+
+        /* Prevent sidebar overlap on mobile */
+        @media (max-width: 1024px) {
+            main { margin-left: 0 !important; }
+        }
+    </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-600 font-sans antialiased">
+
+    <div th:replace="~{fragments/dev-sidebar :: devSidebar}"></div>
+
+    <main class="flex-1 lg:ml-64 min-h-screen py-10 px-4 md:px-8 lg:px-12 flex flex-col items-center">
+        
+        <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-8 animate-flow">
+            
+            <div class="lg:col-span-7 space-y-6 " >
+                <header class="mb-10">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-[10px] font-bold text-blue-600 bg-blue-100 px-3 py-1 rounded-full tracking-widest uppercase">Project Intel</span>
+                        <div class="h-[1px] flex-1 bg-slate-200"></div>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight" th:text="${project.title}">
+                        Project Title
+                    </h1>
+                    <div class="flex flex-wrap gap-6 mt-6 text-xs font-semibold">
+                        <span class="text-slate-500 flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-slate-100">
+                            <i class="fas fa-calendar-day text-blue-500"></i> 
+                            Deadline: <span class="text-slate-900" th:text="${project.deadline}">2024-12-31</span>
+                        </span>
+                        <span class="text-slate-500 flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-slate-100">
+                            <i class="fas fa-wallet text-blue-500"></i> 
+                            Client Budget: <span class="text-blue-600 font-bold" th:text="'$' + ${project.budget}">$0.00</span>
+                        </span>
+                    </div>
+                </header>
+
+                <div class="glass-panel rounded-[2.5rem] p-8 md:p-10 border-l-[6px] border-l-blue-500 relative overflow-hidden rounded-[1.5rem] border border-slate-100 bg-white shadow-xl shadow-slate-400/40 text-blue-600">
+                    <div class="absolute top-0 right-0 p-8 opacity-5">
+                        <i class="fas fa-quote-right text-6xl"></i>
+                    </div>
+                    
+                    <h3 class="text-slate-900 font-black mb-6 flex items-center gap-2 text-lg uppercase tracking-tight">
+                        <i class="fas fa-bolt text-blue-500 text-sm"></i> Requirement Logic
+                    </h3>
+                    <p class="text-slate-500 leading-relaxed text-sm md:text-base whitespace-pre-wrap" th:text="${project.description}">
+                        Detailed requirements...
+                    </p>
+
+                    <div class="mt-10 pt-8 border-t border-slate-100">
+                        <h3 class="text-slate-400 font-bold mb-4 text-[10px] uppercase tracking-[0.2em]">Required Skillset Nodes</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span th:each="skill : ${project.skills}" 
+                                  th:text="${skill.name}"
+                                  class="text-[10px] font-bold bg-white border border-slate-200 text-slate-700 px-4 py-2 rounded-full hover:border-blue-300 transition-colors">
+                                Skill
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 ">
+                    <a th:if="${project.githubRepo}" th:href="${project.githubRepo}" target="_blank" 
+                       class="glass-panel px-8 py-4 rounded-2xl text-xs font-bold text-slate-700 hover:text-blue-600 hover:border-blue-200 transition-all flex items-center justify-center gap-3">
+                        <i class="fab fa-github text-base"></i> Source Repository
+                    </a>
+                    <a th:if="${project.liveUrl}" th:href="${project.liveUrl}" target="_blank" 
+                       class="glass-panel px-8 py-4 rounded-2xl text-xs font-bold text-slate-700 hover:text-blue-600 hover:border-blue-200 transition-all flex items-center justify-center gap-3">
+                        <i class="fas fa-external-link-alt text-base"></i> Production Link
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 rounded-[1.5rem] border border-slate-100 bg-white shadow-xl shadow-slate-400/40 text-blue-600">
+                <div class="glass-panel rounded-[2.5rem] p-8 md:p-10 border border-blue-100 shadow-2xl shadow-blue-500/5 sticky top-12">
+                    <div class="mb-10 text-center lg:text-left">
+                        <h2 class="text-2xl font-black text-slate-900 tracking-tight">Initiate Sync</h2>
+                        <p class="text-[10px] text-blue-500 uppercase font-black tracking-[0.3em] mt-2">Proposal Submission Terminal</p>
+                    </div>
+
+                    <form th:action="@{/freelancer/apply/submit}" th:object="${jobApplication}" method="POST" class="space-y-6">
+                        <input type="hidden" name="projectId" th:value="${project.id}" />
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[10px] font-black uppercase text-slate-400 mb-2 tracking-widest">Proposed Bid ($)</label>
+                                <input type="number" th:field="*{bidAmount}" step="0.01" required
+                                       class="form-input w-full rounded-2xl py-4 px-5 text-slate-900 outline-none font-bold text-sm" 
+                                       th:placeholder="${project.budget}">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black uppercase text-slate-400 mb-2 tracking-widest">Est. Days</label>
+                                <input type="number" th:field="*{estimatedDays}" required
+                                       class="form-input w-full rounded-2xl py-4 px-5 text-slate-900 outline-none font-bold text-sm" 
+                                       placeholder="7">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-black uppercase text-slate-400 mb-2 tracking-widest">Technical Approach</label>
+                            <textarea th:field="*{technicalApproach}" rows="3" required
+                                      class="form-input w-full rounded-2xl p-5 text-slate-700 outline-none text-xs leading-relaxed" 
+                                      placeholder="Describe your architecture..."></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-black uppercase text-slate-400 mb-2 tracking-widest">Milestones</label>
+                            <textarea th:field="*{milestones}" rows="3" required
+                                      class="form-input w-full rounded-2xl p-5 text-slate-700 outline-none text-xs leading-relaxed" 
+                                      placeholder="M1: Auth, M2: UI..."></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-black uppercase text-slate-400 mb-2 tracking-widest">Cover Letter</label>
+                            <textarea th:field="*{proposal}" rows="4" required
+                                      class="form-input w-full rounded-2xl p-5 text-slate-700 outline-none text-xs leading-relaxed" 
+                                      placeholder="Your comprehensive pitch..."></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-black uppercase text-slate-400 mb-2 tracking-widest">Portfolio URL</label>
+                            <div class="relative">
+                                <i class="fas fa-link absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                                <input type="url" th:field="*{portfolioLink}" 
+                                       class="form-input w-full rounded-2xl py-4 pl-12 pr-5 text-xs text-slate-900 outline-none" 
+                                       placeholder="https://github.com/your-work">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-5 bg-slate-900 text-white font-black rounded-[1.5rem] hover:bg-blue-600 transition-all duration-500 shadow-xl shadow-slate-200 active:scale-95 uppercase text-xs tracking-[0.2em]">
+                            Transmit Proposal
+                        </button>
+                    </form>
+
+                    <div class="mt-8 pt-6 border-t border-slate-100 flex justify-between items-center px-2">
+                        <p class="text-[9px] text-slate-400 font-bold">
+                            ENCRYPTION: <span class="text-green-500">ACTIVE</span>
+                        </p>
+                        <p class="text-[9px] text-slate-400 font-bold uppercase">
+                            REF_ID: <span th:text="${project.id}" class="text-slate-900">0</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script th:src="@{/js/sidebar.js}"></script>
+</body>
+</html>

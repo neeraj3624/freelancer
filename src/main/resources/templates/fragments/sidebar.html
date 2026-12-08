@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<style>
+/* Synchronized with Freelancer styles */
+@keyframes shimmer {
+    100% { transform: translateX(100%); }
+}
+@keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+    animation: spin-slow 8s linear infinite;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { 
+    background: linear-gradient(to bottom, #3b82f6, #8b5cf6); 
+    border-radius: 10px; 
+}
+
+
+</style>
+<style>
+    /* Smooth Infinite Scroll */
+    @keyframes marquee {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+
+    /* Terminal Cursor Blink */
+    @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+    }
+
+    .animate-marquee {
+        animation: marquee 20s linear infinite;
+    }
+</style>
+<header th:fragment="topNav"
+        class="fixed top-0 left-0 right-0 lg:left-64 h-16 z-40 flex items-center justify-between px-6 
+               bg-[#050810] border-b border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.6)]">
+
+<button id="mobile-toggle" class="lg:hidden text-white text-xl mr-4 p-2 hover:bg-white/10 rounded-lg transition-all">
+        <i class="fas fa-bars"></i>
+    </button>
+    
+    <div class="flex items-center gap-3 shrink-0">
+        <div class="flex h-2 w-2 relative">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+        </div>
+        <span class="text-[9px] font-mono text-slate-400 uppercase hidden xl:block tracking-widest">
+            Console <span class="text-white">v1.0.4</span>
+        </span>
+    </div>
+
+    <div class="flex-1 max-w-md mx-10 hidden md:block">
+    <div class="relative flex items-center bg-blue-500/5 border border-blue-500/20
+     h-9 rounded-xl overflow-hidden px-2 backdrop-blur-sm group hover:border-blue-400/40 transition-all duration-500">
+        
+        <div class="relative flex items-center ml-2 mr-3 z-20">
+            <i class="fas fa-terminal text-[10px] text-blue-500 opacity-80"></i>
+            <span class="absolute -top-1 -right-1 w-1.5 h-1.5 bg-blue-500 rounded-full animate-pulse opacity-50"></span>
+        </div>
+        
+        <marquee scrollamount="6" class="flex items-center w-full cursor-help py-1">
+            <div class="flex items-center gap-12 whitespace-nowrap">
+                <span class="text-[10px] font-mono tracking-[0.2em] text-blue-400/90 uppercase flex items-center">
+                    <span class="text-white font-black px-2">SYSTEM SECURED</span> 
+                    <span class="opacity-40">//</span> WELCOME TO AI-LANCE V1.0 
+                    <span class="ml-4 inline-block w-2 h-4 bg-blue-500/40 animate-[blink_1s_infinite]"></span>
+                </span>
+
+                <span class="text-blue-900 font-black">●</span>
+
+                <span class="text-[10px] font-mono tracking-[0.2em] text-blue-400/90 uppercase flex items-center">
+                    <span class="text-white font-black px-2">SYSTEM SECURED</span> 
+                    <span class="opacity-40">//</span> WELCOME TO AI-LANCE V1.0 
+                    <span class="ml-4 inline-block w-2 h-4 bg-blue-500/40 animate-[blink_1s_infinite]"></span>
+                </span>
+            </div>
+        </marquee>
+        
+        <div class="absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-[#050810] via-[#050810]/60 to-transparent z-10 pointer-events-none"></div>
+        <div class="absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-[#050810] via-[#050810]/60 to-transparent z-10 pointer-events-none"></div>
+        
+        <div class="absolute inset-0 pointer-events-none bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.1)_50%)] bg-[length:100%_2px] opacity-20"></div>
+    </div>
+</div>
+
+    <div class="flex items-center gap-4 shrink-0">
+
+        <div class="relative group">
+            <button class="h-10 px-3 rounded-xl bg-white/5 border border-white/10 flex items-center gap-3 hover:bg-white/10 transition-all">
+                <div class="w-6 h-6 rounded-lg bg-blue-600 flex items-center justify-center text-[10px] font-black text-white">
+                    <span th:text="${#strings.substring(currentUser.firstName, 0, 1)}">J</span>
+                </div>
+                <span class="text-[8px] text-white uppercase font-black tracking-widest hidden lg:block" 
+                      th:text="${currentUser.firstName + ' ' + currentUser.lastName}">Jatin Lohia</span>
+                <i class="fas fa-chevron-down text-[8px] text-slate-500 group-hover:rotate-180 transition-transform duration-300"></i>
+            </button>
+
+            <div class="absolute right-0 mt-2 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0 z-50">
+                <div class="bg-[#0b0f1a] border border-white/10 rounded-2xl shadow-2xl overflow-hidden backdrop-blur-xl p-2">
+                    <a th:href="@{/client/profile}" class="flex items-center gap-3 px-4 py-3 text-[10px] text-slate-300 uppercase font-bold tracking-widest hover:bg-blue-600/10 hover:text-blue-400 rounded-xl transition-all">
+                        <i class="fas fa-user-circle text-xs"></i> My Profile
+                    </a>
+                    <a th:href="@{/client/settings}" class="flex items-center gap-3 px-4 py-3 text-[10px] text-slate-300 uppercase font-bold tracking-widest hover:bg-blue-600/10 hover:text-blue-400 rounded-xl transition-all">
+                        <i class="fas fa-cog text-xs"></i> Change Password
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<aside th:fragment="sidebar" id="sidebar"
+class="w-64 top-0 left-0 fixed h-screen bg-[#020617] border-r border-white/5 
+       -translate-x-full lg:translate-x-0 lg:flex flex-col z-50 transition-transform duration-300 ease-in-out">
+       
+       <button id="mobile-close" class="lg:hidden absolute top-4 right-4 text-slate-400 hover:text-white z-50 p-2">
+        <i class="fas fa-times text-xl"></i>
+    </button>
+
+    <div class="h-32 flex flex-col justify-center px-8 relative">
+        <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-blue-500/10 via-transparent to-transparent opacity-50"></div>
+        
+        <div class="relative flex items-center gap-4 group">
+            <div class="relative">
+                <div class="w-12 h-12 bg-slate-900 border border-blue-500/30 rounded-xl flex items-center justify-center rotate-45 transition-all duration-500 group-hover:rotate-[225deg] group-hover:border-blue-400 group-hover:shadow-[0_0_20px_rgba(59,130,246,0.4)]">
+                    <i class="fas fa-briefcase text-blue-400 text-lg -rotate-45 group-hover:rotate-[-225deg] transition-all duration-500"></i>
+                </div>
+                <div class="absolute -bottom-1 -right-1 w-2.5 h-2.5 bg-blue-500 border-2 border-[#020617] rounded-full"></div>
+            </div>
+
+            <div class="flex flex-col">
+                <span class="text-[9px] font-mono text-blue-500/60 uppercase tracking-[0.4em] leading-none mb-1">Nexus v1</span>
+                <h1 class="text-2xl font-black italic text-white tracking-tighter leading-none group-hover:text-blue-400 transition-colors">
+                    AI-LANCE
+                </h1>
+            </div>
+        </div>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto px-4 py-2 space-y-3">
+        <a th:href="@{/client/dashboard}"
+           class="sidebar-link flex items-center gap-3 px-5 py-3 rounded-xl transition-all duration-300"
+           th:classappend="${currentUri.contains('dashboard')} ? 'bg-blue-500/10 text-blue-400 border border-blue-500/20 shadow-[0_0_15px_rgba(59,130,246,0.1)]' : 'text-slate-400 hover:bg-white/5 hover:text-white'">
+            <i class="fas fa-th-large text-sm"></i>
+            <span class="text-xs font-bold uppercase tracking-wider">Dashboard</span>
+        </a>
+
+        <a th:href="@{/client/profile}"
+           class="sidebar-link flex items-center gap-3 px-5 py-3 rounded-xl transition-all duration-300"
+           th:classappend="${currentUri.contains('profile')} ? 'bg-blue-500/10 text-blue-400 border border-blue-500/20 shadow-[0_0_15px_rgba(59,130,246,0.1)]' : 'text-slate-400 hover:bg-white/5 hover:text-white'">
+            <i class="fas fa-user text-sm"></i>
+            <span class="text-xs font-bold uppercase tracking-wider">Profile</span>
+        </a>
+
+        <div class="pt-4 pb-2 px-5">
+            <span class="text-[10px] font-black text-slate-600 uppercase tracking-widest">Management</span>
+        </div>
+
+        <a th:href="@{/client/project/create}"
+           class="sidebar-link flex items-center gap-3 px-5 py-3 rounded-xl transition-all duration-300"
+           th:classappend="${currentUri.contains('create')} ? 'bg-blue-500/10 text-blue-400 border border-blue-500/20 shadow-[0_0_15px_rgba(59,130,246,0.1)]' : 'text-slate-400 hover:bg-white/5 hover:text-white'">
+            <i class="fas fa-plus-circle text-sm"></i>
+            <span class="text-xs font-bold uppercase tracking-wider">Post Project</span>
+        </a>
+
+        <a th:href="@{/client/projects}"
+           class="sidebar-link flex items-center gap-3 px-5 py-3 rounded-xl transition-all duration-300"
+           th:classappend="${currentUri.contains('projects') and !currentUri.contains('create')} ? 'bg-blue-500/10 text-blue-400 border border-blue-500/20 shadow-[0_0_15px_rgba(59,130,246,0.1)]' : 'text-slate-400 hover:bg-white/5 hover:text-white'">
+            <i class="fas fa-tasks text-sm"></i>
+            <span class="text-xs font-bold uppercase tracking-wider">My Projects</span>
+        </a>
+
+        <a th:href="@{/client/project/applicants}"
+           class="sidebar-link flex items-center gap-3 px-5 py-3 rounded-xl transition-all duration-300"
+           th:classappend="${currentUri.contains('applicants')} ? 'bg-blue-500/10 text-blue-400 border border-blue-500/20 shadow-[0_0_15px_rgba(59,130,246,0.1)]' : 'text-slate-400 hover:bg-white/5 hover:text-white'">
+            <i class="fas fa-user-astronaut text-sm"></i>
+            <span class="text-xs font-bold uppercase tracking-wider">Applicants</span>
+        </a>
+    </nav>
+
+    <div class="p-5 border-t border-white/5 bg-slate-950/30">
+        <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5 group hover:border-blue-500/20 transition-all duration-500">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></div>
+                <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest truncate" th:text="${currentUser.name}">Client</p>
+            </div>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit"
+                class="group/btn w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-red-500/5 border border-red-500/10 text-red-500 text-[10px] font-black uppercase tracking-[0.2em] hover:bg-red-500 hover:text-white transition-all duration-300">
+                    <i class="fas fa-power-off transition-transform group-hover/btn:rotate-90"></i>
+                    Logout
+                </button>
+            </form>
+        </div>
+    </div>
+</aside>
+
+<div id="sidebar-overlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 hidden lg:hidden"></div>
+
+</body>
+</html>

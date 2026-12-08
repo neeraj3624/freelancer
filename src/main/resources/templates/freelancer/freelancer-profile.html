@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Settings | Vortex AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/js/tom-select.complete.min.js"></script>
+
+    <style>
+        /* 🎨 Custom Dashboard Animations */
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .shimmer-text {
+            background: linear-gradient(90deg, #1e293b 25%, #3b82f6 50%, #1e293b 75%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
+        }
+
+        /* Minimalist Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+        /* 🛠️ CYBER INPUTS: Visible by default, Glowing on focus */
+        .cyber-input {
+            background-color: #f8fafc !important;
+            border: 1px solid #e2e8f0 !important;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-color: #cbd5e1 !important;
+        }
+        .cyber-input:hover {
+            border-color: #cbd5e1 !important;
+            background-color: #f1f5f9 !important;
+        }
+        .cyber-input:focus {
+            background-color: #ffffff !important;
+            border-color: #3b82f6 !important;
+            box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.1) !important;
+            color: #1e293b !important;
+        }
+
+        /* TomSelect Modern Overrides */
+        .ts-wrapper .ts-control {
+            background: #f8fafc !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 1rem !important;
+            padding: 12px 16px !important;
+            color: #1e293b !important;
+        }
+        .ts-wrapper.focus .ts-control {
+            background: #ffffff !important;
+            border-color: #3b82f6 !important;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1) !important;
+        }
+        .ts-dropdown { background: #ffffff !important; border: 1px solid #f1f5f9 !important; border-radius: 1rem !important; }
+        .ts-control .item { 
+            background: #3b82f6 !important; 
+            border-radius: 6px !important; 
+            font-weight: 700 !important;
+            font-size: 10px !important;
+            text-transform: uppercase !important;
+        }
+    </style>
+</head>
+
+<body class="bg-[#f8fafc] text-slate-900 font-sans min-h-screen flex selection:bg-blue-100">
+
+    <div th:replace="~{fragments/dev-sidebar :: devSidebar}"></div>
+    <div th:replace="~{fragments/dev-sidebar :: topNav}"></div>
+    <main class="flex-1 lg:ml-64 p-6 md:p-12 pt-28 space-y-12 mt-7 flex flex-col items-center">
+        
+        <div class="w-full max-w-2xl space-y-10 animate-[fadeIn_0.5s_ease-out]">
+            
+            <header class="flex flex-col items-center text-center">
+                <div class="relative group mb-6">
+                    <img src="https://ui-avatars.com/api/?name=Jatin+Lohia&background=eff6ff&color=3b82f6&size=200" 
+                         class="w-24 h-24 rounded-[2rem] border border-slate-100 shadow-xl shadow-slate-400/30 p-1 group-hover:border-blue-500 transition-all duration-500">
+                    <div class="absolute -bottom-2 -right-2 w-8 h-8 bg-slate-900 rounded-xl flex items-center justify-center border-4 border-[#f8fafc] text-[10px] text-white cursor-pointer hover:bg-blue-600 transition-colors">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                </div>
+                <h1 class="text-4xl font-black tracking-tighter shimmer-text uppercase italic">Identity Nodes</h1>
+                <p class="text-slate-500 font-medium mt-1" th:text="${currentUser.email}">jatin@vortex.ai</p>
+            </header>
+
+            <div th:if="${success}" id="success-alert" class="p-5 rounded-[1.5rem] border border-slate-100 bg-white shadow-xl shadow-slate-400/40 text-blue-600 text-xs font-bold flex items-center gap-3">
+                <i class="fas fa-check-circle"></i>
+                <span th:text="${success}">Profile synchronized with Vortex Core.</span>
+            </div>
+
+            <form th:action="@{profile/update}" th:object="${currentUser}" method="post" class="space-y-8">
+                <input type="hidden" th:field="*{id}">
+
+                <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl shadow-slate-400/60 space-y-6">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-xl font-black tracking-tight flex items-center gap-3">
+                            BASIC DATA
+                            <span class="h-[2px] w-8 bg-blue-600"></span>
+                        </h3>
+                        <span class="text-[10px] font-black text-slate-300 uppercase tracking-widest">Node 01</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-[11px] font-bold text-slate-400 uppercase tracking-widest ml-1">First Name</label>
+                            <input type="text" th:field="*{firstName}" 
+                                   placeholder="Enter first name"
+                                   class="cyber-input w-full rounded-2xl py-4 px-5 text-sm font-bold text-slate-700  outline-none">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[11px] font-bold text-slate-400 uppercase tracking-widest ml-1">Last Name</label>
+                            <input type="text" th:field="*{lastName}" 
+                                   placeholder="Enter last name"
+                                   class="cyber-input w-full rounded-2xl py-4 px-5 text-sm font-bold text-slate-700 outline-none">
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-[11px] font-bold text-slate-400 uppercase tracking-widest ml-1">Bio / Vision</label>
+                        <textarea th:field="*{bio}" rows="3" placeholder="I build neural interfaces..." 
+                                  class="cyber-input w-full rounded-2xl p-5 text-slate-600 text-sm font-medium outline-none resize-none"></textarea>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl shadow-slate-400/60 space-y-6">
+                    <h3 class="text-xl font-black tracking-tight flex items-center gap-3">
+                        VORTEX SKILLS
+                        <span class="h-[2px] w-8 bg-blue-600"></span>
+                    </h3>
+                    <div class="space-y-2">
+                        <label class="text-[11px] font-bold text-slate-400 uppercase tracking-widest ml-1">Verified Skillset</label>
+                        <select id="skills-select" th:field="*{skillIds}" multiple autocomplete="off">
+                            <option th:each="s :${skills1}" th:text="${s.name}" th:value="${s.id}" th:selected="${#lists.contains(currentUser.skills, s)}"></option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl shadow-slate-400/60 space-y-6">
+                    <h3 class="text-xl font-black tracking-tight flex items-center gap-3">
+                        CONNECTIVITY
+                        <span class="h-[2px] w-8 bg-blue-600"></span>
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="relative group">
+                            <i class="fas fa-phone-alt absolute left-5 top-1/2 -translate-y-1/2 text-blue-500 text-sm"></i>
+                            <input type="text" th:field="*{phone}" placeholder="Phone Node" 
+                                   class="cyber-input w-full rounded-2xl py-4 pl-12 pr-5 text-sm font-bold text-slate-700 outline-none">
+                        </div>
+                        <div class="relative group">
+                            <i class="fab fa-github absolute left-5 top-1/2 -translate-y-1/2 text-slate-900 text-sm"></i>
+                            <input type="text" th:field="*{githubUrl}" placeholder="Github Node" 
+                                   class="cyber-input w-full rounded-2xl py-4 pl-12 pr-5 text-sm font-bold text-slate-700 outline-none">
+                        </div>
+                    </div>
+                    
+                    <div class="relative group">
+                        <i class="fas fa-map-marker-alt absolute left-5 top-1/2 -translate-y-1/2 text-indigo-500 text-sm"></i>
+                        <input type="text" th:field="*{address}" placeholder="Physical Node Address" 
+                               class="cyber-input w-full rounded-2xl py-4 pl-12 pr-5 text-sm font-bold text-slate-700 outline-none">
+                    </div>
+                </div>
+
+                <div class="pt-4 flex flex-col items-center gap-4">
+                    <button type="submit" class="w-full py-5 bg-slate-900 text-white font-black rounded-[1.5rem] hover:bg-blue-600 transition-all text-xs uppercase tracking-[0.2em] shadow-2xl shadow-slate-400/40 active:scale-[0.98]">
+                        Push Updates to Nexus
+                    </button>
+                    <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest">
+                        System Sync Active — <span th:text="${#dates.format(#dates.createNow(), 'HH:mm')}">14:20</span>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script th:src="@{/js/sidebar.js}"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            new TomSelect("#skills-select", {
+                plugins: ['remove_button'],
+                persist: false,
+                create: true,
+                placeholder: "Add your skills..."
+            });
+
+            const alert = document.getElementById('success-alert');
+            if (alert) {
+                setTimeout(() => {
+                    alert.style.opacity = "0";
+                    setTimeout(() => alert.remove(), 500);
+                }, 4000);
+            }
+        });
+    </script>
+</body>
+</html>

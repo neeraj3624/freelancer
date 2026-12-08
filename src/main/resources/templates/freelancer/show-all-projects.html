@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Projects | Vortex AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* 🎨 Custom Dashboard Animations */
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .shimmer-text {
+            background: linear-gradient(90deg, #1e293b 25%, #3b82f6 50%, #1e293b 75%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
+        }
+
+        /* Project Card Styling to match Dashboard */
+        .project-card { 
+            background: #ffffff;
+            border: 1px solid #f1f5f9;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .project-card:hover { 
+            transform: translateY(-8px); 
+            border-color: #3b82f6; 
+            box-shadow: 0 25px 50px -12px rgba(59, 130, 246, 0.15);
+        }
+
+        /* Skill tags matching Dashboard aesthetic */
+        .skill-tag { 
+            background: #eff6ff; 
+            border: 1px solid #dbeafe; 
+            color: #3b82f6; 
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn { animation: fadeInUp 0.5s ease-out forwards; }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 5px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-900 font-sans min-h-screen flex selection:bg-blue-100">
+
+    <div th:replace="~{fragments/dev-sidebar :: devSidebar}"></div>
+    <div th:replace="~{fragments/dev-sidebar :: topNav}"></div>
+    
+<main class="flex-1 lg:ml-64 p-6 md:p-12 pt-28 space-y-12 mt-7 overflow-y-auto custom-scrollbar">
+    
+    <header class="animate-fadeIn">
+        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8">
+            <div class="space-y-2">
+                <div class="flex items-center gap-3">
+                    <span class="h-[2px] w-8 bg-blue-600"></span>
+                    <span class="text-[10px] font-black text-blue-600 uppercase tracking-[0.4em]">Project_Market</span>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-black tracking-tighter shimmer-text italic uppercase">
+                    Explore Opportunities
+                </h1>
+                <p class="text-slate-500 font-medium">Browse verified neural architecture projects.</p>
+            </div>
+
+            <div class="flex gap-4 p-2 bg-white border border-slate-100 rounded-2xl shadow-xl shadow-slate-400/20">
+                <div class="px-6 py-3 rounded-xl bg-slate-50 text-center">
+                    <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">Available</p>
+                    <p class="text-xl font-black text-slate-800" th:text="${#lists.size(projects)}">00</p>
+                </div>
+                <div class="px-6 py-3 rounded-xl border border-blue-100 bg-blue-50 text-center">
+                    <p class="text-[9px] font-black text-blue-500 uppercase tracking-widest mb-1">Status</p>
+                    <p class="text-xl font-black text-blue-600">LIVE</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+        
+        <div th:each="project : ${projects}" class="project-card group border-l-4 rounded-[2.5rem] p-1 flex flex-col shadow-xl shadow-slate-400/80 animate-fadeIn">
+            <div class="p-8 h-full flex flex-col">
+                
+                <div class="flex justify-between items-start mb-8">
+                    <div class="w-14 h-14 rounded-2xl bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-blue-600 group-hover:text-white transition-all duration-500 border border-slate-100">
+                        <i class="fas fa-microchip text-xl"></i>
+                    </div>
+                    <div class="flex items-center gap-2 px-3 py-1 bg-green-50 border border-green-100 rounded-full">
+                        <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+                        <span th:text="${project.status}" class="text-[9px] font-black text-green-600 uppercase">Open</span>
+                    </div>
+                </div>
+
+                <h3 class="text-xl font-black text-slate-800 mb-3 tracking-tight leading-tight group-hover:text-blue-600 transition-colors" th:text="${project.title}">
+                    Neural Interface Design
+                </h3>
+                
+                <p class="text-slate-500 text-sm leading-relaxed mb-6 line-clamp-3 font-medium" th:text="${project.description}">
+                    Constructing a high-fidelity interface for distributed neural clusters...
+                </p>
+
+                <div class="flex flex-wrap gap-2 mb-8">
+                    <span th:each="skill : ${project.skills}" th:text="${skill.name}" 
+                          class="px-3 py-1.5 rounded-xl text-[10px] font-black skill-tag uppercase">
+                        React_JS
+                    </span>
+                </div>
+
+                <div class="mt-auto pt-6 border-t border-slate-50 flex justify-between items-center">
+                    <div>
+                        <span class="text-[9px] text-slate-400 uppercase font-black tracking-widest block mb-0.5">Budget</span>
+                        <p class="text-xl font-black text-slate-900" th:text="${'$' + project.budget}">$0.00</p>
+                    </div>
+
+                    <a th:href="${appliedMap[project.id]} ? 'javascript:void(0)' : @{/freelancer/apply/{id}(id=${project.id})}"
+                       th:classappend="${appliedMap[project.id]} 
+                       ? 'opacity-40 grayscale cursor-not-allowed bg-slate-900 text-slate-400' 
+                       : 'bg-slate-900 text-white hover:bg-blue-600 hover:scale-105 active:scale-95 shadow-lg shadow-slate-200'"
+                       class="px-6 py-3 text-[10px] font-black rounded-xl uppercase tracking-widest transition-all duration-300">
+                        <span th:text="${appliedMap[project.id] ? 'Applied' : 'Apply'}"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${#lists.isEmpty(projects)}" class="col-span-full py-40 flex flex-col items-center opacity-30">
+            <div class="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mb-4">
+                <i class="fas fa-search text-3xl text-slate-400"></i>
+            </div>
+            <p class="text-xs uppercase tracking-[0.4em] font-black">No signals detected in this sector.</p>
+        </div>
+    </div>
+</main>
+    
+    <script th:src="@{/js/sidebar.js}"></script>
+    <script>
+        // Smooth alert removal
+        const alert = document.getElementById('success-alert');
+        if (alert) {
+            setTimeout(() => {
+                alert.style.opacity = "0";
+                setTimeout(() => alert.remove(), 500);
+            }, 4000);
+        }
+    </script>
+</body>
+</html>

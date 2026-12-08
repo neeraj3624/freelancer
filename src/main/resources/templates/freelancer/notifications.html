@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications | Vortex AI</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        /* 🎨 Shimmer */
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .shimmer-text {
+            background: linear-gradient(90deg, #1e293b 25%, #3b82f6 50%, #1e293b 75%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+        /* Card */
+        .nexus-card {
+            background: #ffffff;
+            border: 1px solid #f1f5f9;
+            border-color: #cbd5e1;
+            border-radius: 2.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Table rows */
+        .table-row-hover {
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .table-row-hover td {
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .table-row-hover:hover td {
+            border-bottom-color: #cbd5e1;
+        }
+
+        .table-row-hover:hover {
+            background: #f8fafc;
+        }
+    </style>
+</head>
+
+<body class="bg-[#f8fafc] text-slate-900 font-sans min-h-screen flex selection:bg-blue-100">
+
+<div th:replace="~{fragments/dev-sidebar :: devSidebar}"></div>
+<div th:replace="~{fragments/dev-sidebar :: topNav}"></div>
+
+<main class="flex-1 lg:ml-64 p-6 md:p-12 pt-28 space-y-12 mt-7 flex flex-col items-center">
+
+    <div class="w-full max-w-6xl space-y-10 animate-[fadeIn_0.5s_ease-out]">
+
+        <!-- ✅ CENTER HEADER -->
+        <header class="flex flex-col items-center text-center">
+            <h1 class="text-4xl font-black tracking-tighter shimmer-text uppercase italic">
+                Notifications Nexus
+            </h1>
+            <p class="text-slate-500 font-medium mt-1 uppercase tracking-widest text-[10px]">
+                System Alerts & Activity Feed
+            </p>
+        </header>
+        
+        <div th:if="${success}" id="success-alert" class="p-5 rounded-[1.5rem] border border-slate-100 bg-white shadow-xl shadow-slate-400/40 text-blue-600 text-xs font-bold flex items-center gap-3">
+                <i class="fas fa-check-circle"></i>
+                <span th:text="${success}">Profile synchronized with Vortex Core.</span>
+            </div>
+            
+
+        <!-- ✅ TABLE CARD -->
+        <div class="nexus-card overflow-hidden p-2">
+            <div class="overflow-x-auto">
+
+                <table class="w-full text-sm text-left border-separate border-spacing-y-2">
+
+                    <!-- HEADER -->
+                    <thead class="text-slate-400 uppercase text-[10px] tracking-[0.2em] font-black">
+                        <tr>
+                            <th class="px-6 py-4 text-center">Time</th>
+                            <th class="px-6 py-4">Project</th>
+                            <th class="px-8 py-4">Message</th>
+                            <th class="px-8 py-4 text-right">Action</th>
+                        </tr>
+                    </thead>
+
+                    <!-- BODY -->
+                    <tbody>
+
+                        <tr th:each="noti : ${notifications}" class="table-row-hover group">
+
+                            <!-- TIME -->
+                            <td class="px-6 py-6 text-center text-xs text-slate-400 font-mono bg-slate-50/50 rounded-l-3xl">
+                                <div class="flex flex-col">
+                                    <span class="text-slate-800 font-bold"
+                                          th:text="${#temporals.format(noti.createdAt, 'HH:mm')}">12:30</span>
+                                    <span class="text-[10px]"
+                                          th:text="${#temporals.format(noti.createdAt, 'dd MMM')}">25 APR</span>
+                                </div>
+                            </td>
+
+                            <!-- PROJECT -->
+                            <td class="px-6 py-6">
+                                <span class="text-slate-800 font-bold text-sm"
+                                      th:text="${noti.jobApplication.project.title}">
+                                    Project Name
+                                </span>
+                            </td>
+
+                            <!-- MESSAGE -->
+                            <td class="px-8 py-6">
+                                <p class="text-slate-500 text-sm group-hover:text-slate-700 transition"
+                                   th:text="${noti.message}">
+                                    Notification message here...
+                                </p>
+                            </td>
+
+                            <!-- ACTION -->
+                            <td class="px-8 py-6 text-right rounded-r-3xl">
+
+                                <!-- START -->
+                                <a th:if="${noti.statusSnapshot.name() == 'INTERVIEW_PENDING'}"
+                                   th:href="@{/freelancer/pre-interview/{id}(id=${noti.jobApplication.id})}"
+                                   class="px-5 py-2.5 bg-slate-900 text-white font-black rounded-xl hover:bg-blue-600 transition-all text-[9px] uppercase tracking-[0.2em] shadow-lg">
+                                    Start
+                                </a>
+
+                                <!-- ACCEPTED -->
+                                <span th:if="${noti.jobApplication.status.name() == 'ACCEPTED'}"
+                                      class="px-4 py-1.5 rounded-xl text-[9px] font-black uppercase tracking-widest bg-blue-50 text-blue-600 border border-blue-100">
+                                    Selected
+                                </span>
+
+                                <!-- REJECTED -->
+                                <span th:if="${noti.jobApplication.status.name() == 'REJECTED'}"
+                                      class="px-4 py-1.5 rounded-xl text-[9px] font-black uppercase tracking-widest bg-red-50 text-red-600 border border-red-100">
+                                    Closed
+                                </span>
+
+                                <!-- COMPLETED -->
+                                <span th:if="${noti.jobApplication.status.name() == 'INTERVIEW_COMPLETED'}"
+                                      class="px-4 py-1.5 rounded-xl text-[9px] font-black uppercase tracking-widest bg-emerald-50 text-emerald-600 border border-emerald-100">
+                                    Finished
+                                </span>
+
+                            </td>
+                        </tr>
+
+                        <!-- EMPTY STATE -->
+                        <tr th:if="${#lists.isEmpty(notifications)}">
+                            <td colspan="4" class="py-24 text-center rounded-[2rem] bg-slate-50/30 border border-dashed border-slate-200">
+                                <div class="flex flex-col items-center">
+                                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-xl shadow-slate-200 mb-6">
+                                        <i class="fas fa-bell text-slate-300 text-2xl"></i>
+                                    </div>
+                                    <p class="uppercase tracking-[0.3em] text-[10px] font-black text-slate-400 mb-4">
+                                        No Notifications Found
+                                    </p>
+                                </div>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="pt-10 flex flex-col items-center">
+            <div class="h-px w-24 bg-slate-200 mb-4"></div>
+            <p class="text-[9px] font-black text-slate-300 uppercase tracking-[0.5em]">
+                Nexus Core // System Synchronized
+            </p>
+        </footer>
+
+    </div>
+</main>
+
+<script th:src="@{/js/sidebar.js}"></script>
+
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Integrity Protocol | Vortex AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;800&display=swap');
+        
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background: linear-gradient(to bottom right, #f8fafc, #eef2ff);
+        }
+
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+        .glass-panel {
+            background: linear-gradient(165deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.65) 100%);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .rule-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .rule-card:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+            background: #f1f5ff;
+        }
+
+        .critical-glow {
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+        }
+
+        .biometric-fixed {
+            position: fixed;
+            top: 40px;
+            right: 40px;
+            width: 280px;
+            z-index: 50;
+        }
+
+        .biometric-box {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            background: #ffffff;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        #webcam, #photo-result {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(0.8) contrast(1.1);
+            transform: scaleX(-1);
+        }
+
+        #photo-result { display: none; }
+
+        .scan-bar {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: rgba(59, 130, 246, 0.7);
+            box-shadow: 0 0 10px #3b82f6;
+            animation: scan 3s linear infinite;
+            z-index: 10;
+        }
+
+        @keyframes scan {
+            0% { top: 0%; }
+            100% { top: 100%; }
+        }
+
+        @media (min-width: 1024px) {
+            .main-content { padding-right: 320px; }
+        }
+    </style>
+</head>
+
+<body class="text-slate-700 min-h-screen py-12 px-4 flex items-center justify-center">
+
+    <div class="biometric-fixed hidden lg:block">
+        <div class="biometric-box">
+            <div class="scan-bar"></div>
+            <video id="webcam" autoplay muted playsinline></video>
+            <img id="photo-result" src="" />
+            <div id="status-tag" class="absolute bottom-2 left-3 bg-white/80 px-2 py-1 rounded text-[8px] font-mono text-blue-600 border border-blue-300 z-20">
+                NEURAL_LINK_ACTIVE
+            </div>
+        </div>
+        
+        <button id="captureBtn" class="w-full mt-3 py-3 bg-blue-50 border border-blue-300 rounded-xl text-[10px] font-mono text-blue-600 hover:bg-blue-600 hover:text-white transition-all uppercase tracking-widest">
+            <i class="fas fa-camera mr-2"></i> Capture Identity
+        </button>
+        <p class="text-[9px] text-center mt-2 font-mono text-slate-500 italic">Face verification required to proceed</p>
+        
+        <div id="capture-warning" class="mt-3 p-3 rounded-xl bg-orange-50 border border-orange-200">
+            <p class="text-[11px] font-mono text-orange-600 leading-tight">
+                <i class="fas fa-exclamation-triangle mr-1"></i> 
+                IMPORTANT: This image will be used to lock your identity. You only get one chance. Ensure your face is clear, or it's your responsibility if the session fails.
+            </p>
+        </div>
+        
+    </div>
+
+    <main class="max-w-5xl w-full main-content relative">
+        <div class="glass-panel rounded-[3rem] p-8 lg:p-14 shadow-xl relative overflow-hidden">
+            
+            <div class="flex justify-between items-center mb-10 border-b border-slate-200 pb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></div>
+                    <span class="text-[10px] font-mono uppercase tracking-[0.3em] text-blue-500">Security Protocol Phase 1</span>
+                </div>
+                <span class="text-[10px] font-mono text-slate-500 uppercase" th:text="'ID: ' + ${jobApp.id}">REF_092</span>
+            </div>
+
+		<div th:if="${danger}" id="success-alert" 
+        class="mb-8 p-4 rounded-xl border border-green-300 bg-green-50 text-red-600 text-xs flex items-center gap-3 animate-fadeIn">
+            <i class="fas fa-check-circle"></i>
+            <span th:text="${danger}">Danger here.</span>
+        </div>
+        
+            <header class="mb-12">
+                <h1 class="text-4xl lg:text-5xl font-black text-slate-900 tracking-tighter uppercase mb-4 italic">
+                    Interview <span class="text-blue-600">Guidelines</span>
+                </h1>
+                <p class="text-slate-500 text-sm max-w-xl">Review the following integrity requirements. You must capture your identity on the right panel to enable the session.</p>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10 " >
+                <div class="rule-card p-5 rounded-2xl flex gap-4 rounded-[1.5rem] border border-slate-100 bg-white shadow-xl shadow-slate-400/40 text-blue-600">
+                    <div class="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">
+                        <i class="fas fa-eye text-blue-600"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-slate-900 font-bold text-sm mb-1 uppercase tracking-wider">Stay Focused</h4>
+                        <p class="text-[11px] leading-relaxed text-slate-500">Maintain constant eye contact. Gaze deviation triggers a protocol violation.</p>
+                    </div>
+                </div>
+
+                <div class="rule-card p-5 rounded-2xl flex gap-4 rounded-[1.5rem] border border-slate-100 bg-white shadow-xl shadow-slate-400/40 text-blue-600">
+                    <div class="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center shrink-0">
+                        <i class="fas fa-clone text-purple-600"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-slate-900 font-bold text-sm mb-1 uppercase tracking-wider">No Tab Switching</h4>
+                        <p class="text-[11px] leading-relaxed text-slate-500">Sandbox mode active. Tab switching or minimizing terminates the session.</p>
+                    </div>
+                </div>
+
+                <div class="rule-card p-5 rounded-2xl flex gap-4 rounded-[1.5rem] border border-slate-100 bg-white shadow-xl shadow-slate-400/40 text-blue-600" >
+                    <div class="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">
+                        <i class="fas fa-robot text-blue-600"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-slate-900 font-bold text-sm mb-1 uppercase tracking-wider">No External Help</h4>
+                        <p class="text-[11px] leading-relaxed text-slate-500">Usage of AI assistants or third-party help is strictly prohibited.</p>
+                    </div>
+                </div>
+
+                <div class="rule-card p-5 rounded-2xl flex gap-4 rounded-[1.5rem] border border-slate-100 bg-white shadow-xl shadow-slate-400/40 text-blue-600">
+                    <div class="w-10 h-10 rounded-xl bg-green-100 flex items-center justify-center shrink-0">
+                        <i class="fas fa-volume-mute text-green-600"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-slate-900 font-bold text-sm mb-1 uppercase tracking-wider">Environment</h4>
+                        <p class="text-[11px] leading-relaxed text-slate-500">Acoustic sensors active. Ensure a silent, isolated environment.</p>
+                    </div>
+                </div>
+
+                <div class="rule-card p-5 rounded-2xl flex gap-4 rounded-[1.5rem] border border-slate-100 bg-white shadow-xl shadow-slate-400/40 text-blue-600">
+                    <div class="w-10 h-10 rounded-xl bg-orange-100 flex items-center justify-center shrink-0">
+                        <i class="fas fa-copy text-orange-600"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-slate-900 font-bold text-sm mb-1 uppercase tracking-wider">No Copy-Paste</h4>
+                        <p class="text-[11px] leading-relaxed text-slate-500">All clipboard activity is intercepted. Inputs must be manual.</p>
+                    </div>
+                </div>
+
+                <div class="rule-card p-5 rounded-2xl flex gap-4 rounded-[1.5rem] border border-slate-100 bg-white shadow-xl shadow-slate-400/40 text-blue-600">
+                    <div class="w-10 h-10 rounded-xl bg-red-100 flex items-center justify-center shrink-0">
+                        <i class="fas fa-mobile-alt text-red-600"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-slate-900 font-bold text-sm mb-1 uppercase tracking-wider">Device Lockdown</h4>
+                        <p class="text-[11px] leading-relaxed text-slate-500">Secondary devices or mobile phones will be flagged by visual sensors.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8 pt-6 border-t border-slate-200">
+                <div class="text-left">
+                    <h5 class="text-slate-900 text-xs font-bold mb-1">Initialization Status:</h5>
+                    <p id="init-text" class="text-[10px] text-red-500 font-mono italic uppercase">Waiting for identity capture...</p>
+                </div>
+                <div class="flex gap-4 w-full md:w-auto">
+                    <a th:href="@{/freelancer/notifications}" class="flex-1 md:px-8 py-4 rounded-2xl border border-slate-300 text-center text-[11px] font-bold uppercase tracking-widest hover:bg-slate-100 transition">
+                        Abort
+                    </a>
+                    <button id="startBtn" disabled title="Please capture your image first to proceed" class="flex-[2] md:px-12 py-4 rounded-2xl bg-slate-300 text-slate-500 text-[11px] font-black uppercase tracking-[0.2em] transition-all cursor-not-allowed opacity-50">
+                        Start Interview
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- JS untouched -->
+
+    <script th:inline="javascript">
+        const video = document.getElementById('webcam');
+        const photoResult = document.getElementById('photo-result');
+        const captureBtn = document.getElementById('captureBtn');
+        const startBtn = document.getElementById('startBtn');
+        const statusTag = document.getElementById('status-tag');
+        const initText = document.getElementById('init-text');
+        const scanBar = document.querySelector('.scan-bar');
+
+        // Camera Setup
+        async function setupCamera() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                video.srcObject = stream;
+            } catch (err) {
+                console.error("Webcam access denied", err);
+                initText.innerText = "CAMERA ERROR: ACCESS DENIED";
+            }
+        }
+
+        // Capture Identity
+        captureBtn.addEventListener('click', () => {
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0);
+            
+            // Photo Freeze
+            photoResult.src = canvas.toDataURL('image/png');
+            photoResult.style.display = 'block';
+            video.style.display = 'none';
+            
+            // UI Visual Changes
+            scanBar.style.animation = 'none';
+            scanBar.style.backgroundColor = '#10b981'; // Green for Success
+            statusTag.innerHTML = 'IDENTITY_SECURED_092';
+            statusTag.classList.replace('text-blue-400', 'text-green-400');
+            
+            captureBtn.innerHTML = '<i class="fas fa-check"></i> CAPTURED';
+            captureBtn.classList.replace('text-blue-400', 'text-green-400');
+            captureBtn.disabled = true;
+
+            // Enable Start Interview Button
+            startBtn.disabled = false;
+            startBtn.title = "Neural link ready";
+            startBtn.classList.remove('bg-slate-800', 'text-slate-500', 'cursor-not-allowed', 'opacity-50');
+            startBtn.classList.add('bg-blue-600', 'text-white', 'hover:bg-white', 'hover:text-black', 'shadow-blue-600/30');
+            
+            initText.innerText = "NEURAL LINK: STANDBY // READY TO START";
+            initText.classList.replace('text-red-500', 'text-green-500');
+        });
+
+        // Redirect logic
+        const appId = /*[[${jobApp.id}]]*/ 0;
+        startBtn.addEventListener('click', function() {
+            this.innerHTML = '<i class="fas fa-sync animate-spin"></i> SYNCING...';
+            setTimeout(() => {
+                window.location.href = "/freelancing/freelancer/interview/" + appId;
+            }, 1000);
+        });
+
+        setupCamera();
+    </script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | AI-Lance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .glass { background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .blob { position: absolute; width: 400px; height: 400px; background: rgba(59, 130, 246, 0.1); filter: blur(100px); border-radius: 50%; z-index: -1; }
+        .input-glass { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.3s ease; }
+        .input-glass:focus { border-color: #3b82f6; background: rgba(255, 255, 255, 0.05); box-shadow: 0 0 15px rgba(59, 130, 246, 0.2); }
+    </style>
+</head>
+<body class="bg-[#020617] text-slate-200 font-sans min-h-screen flex justify-center py-10 px-6 relative overflow-x-hidden">
+
+
+
+    <div class="blob -top-20 -left-20 animate-pulse"></div>
+    <div class="blob bottom-0 -right-20 animate-pulse" style="background: rgba(139, 92, 246, 0.1);"></div>
+
+    <div class="max-w-5xl w-full grid md:grid-cols-2 glass rounded-[3rem] overflow-hidden shadow-2xl">
+        
+        <div class="hidden md:flex flex-col justify-center p-12 bg-gradient-to-br from-blue-600/10 to-purple-600/10 border-r border-white/5">
+            <div class="mb-8">
+                <a th:href="@{/}" class="text-3xl font-black italic text-white tracking-tighter" th:text="#{app.name}"><span class="text-blue-500">.</span></a>
+            </div>
+            <h2 class="text-4xl font-bold text-white mb-6">Welcome back to the <span class="text-blue-400">Future.</span></h2>
+            <p class="text-slate-400 leading-relaxed mb-8">Access your personalized AI dashboard and continue building the next generation of intelligence.</p>
+            
+            <div class="space-y-4">
+                <div class="flex items-center gap-4 text-sm text-slate-300">
+                    <i class="fas fa-check-circle text-blue-500"></i>
+                    <span>Secure Biometric Access</span>
+                </div>
+                <div class="flex items-center gap-4 text-sm text-slate-300">
+                    <i class="fas fa-check-circle text-purple-500"></i>
+                    <span>Real-time Matching Active</span>
+                </div>
+            </div>
+        </div>
+
+    <div class="p-8 md:p-12 flex flex-col justify-center">
+	    <div th:if="${regError}" id="error-alert"
+	     class="mb-8 p-4 rounded-2xl border border-red-500/30 bg-red-500/10 backdrop-blur-md flex items-center gap-4 animate-all duration-500 transform translate-y-0 opacity-100">
+	
+	    <div class="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center text-red-400">
+	        <i class="fas fa-triangle-exclamation"></i>
+	    </div>
+	
+	    <div>
+	        <h4 class="text-sm font-bold text-white">Registration Failed!</h4>
+	        <p class="text-xs text-red-400/80" th:text="${regError}"></p>
+	    </div>
+	
+	    <button onclick="document.getElementById('error-alert').style.display='none'"
+	            class="ml-auto text-slate-500 hover:text-white transition">
+	        <i class="fas fa-times"></i>
+	    </button>
+	</div>
+    <div class="mb-8">
+        <h3 class="text-3xl font-bold text-white mb-2">Create Account</h3>
+        <p class="text-slate-500 text-sm">Join the world's most elite AI network.</p>
+    </div>
+
+    <form th:action="@{/register}" th:object="${user}" method="post" class="space-y-5">
+         <input type="hidden" 
+           th:name="${_csrf.parameterName}" 
+           th:value="${_csrf.token}" />
+    <div class="grid grid-cols-2 p-1 bg-white/5 rounded-2xl mb-8 border border-white/10">
+
+    <input type="hidden" th:field="*{role}" id="userRole"/>
+
+    <button type="button"
+            th:each="role : ${roles}"
+            th:id="'btn-' + ${role}"
+            th:text="${role}"
+            onclick="setRole(this.getAttribute('data-role'))"
+            th:attr="data-role=${role}"
+            class="py-3 text-sm font-bold rounded-xl transition-all duration-300
+                   text-slate-400 hover:text-white">
+    </button>
+
+</div>
+
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500 mb-2">First Name</label>
+                <input type="text" th:field="*{firstName}" required
+                       class="w-full input-glass rounded-xl py-3 px-4 text-white outline-none">
+            </div>
+            <div>
+                <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500 mb-2">Last Name</label>
+                <input type="text" th:field="*{lastName}" required
+                       class="w-full input-glass rounded-xl py-3 px-4 text-white outline-none">
+            </div>
+        </div>
+
+        <div>
+            <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500 mb-2">Work Email</label>
+            <input type="email" th:field="*{email}" required
+                   class="w-full input-glass rounded-xl py-3 px-4 text-white outline-none">
+        </div>
+
+        <div>
+            <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500 mb-2">Password</label>
+            <input type="password" th:field="*{password}" required
+                   class="w-full input-glass rounded-xl py-3 px-4 text-white outline-none">
+        </div>
+
+        <button type="submit" class="w-full py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-black rounded-xl transition shadow-xl shadow-blue-600/10 hover:scale-[1.02] active:scale-[0.98]">
+            CREATE FREE ACCOUNT
+        </button>
+    </form>
+    
+    <div class="mt-8 pt-8 border-t border-white/5 text-center">
+                <p class="text-slate-500 text-sm">Continue to AI-Lance? 
+                    <a th:href="@{/login}" class="text-blue-400 font-bold hover:underline">Login</a>
+                </p>
+            </div>
+            
+    </div>
+
+
+    </div>
+
+<script>
+window.onload = () => setRole('CLIENT');
+</script>
+<script>
+function setRole(role) {
+
+    // set hidden input value
+    document.getElementById("userRole").value = role;
+
+    // reset all buttons
+    document.querySelectorAll("[id^='btn-']").forEach(btn => {
+        btn.classList.remove("bg-blue-600", "text-white");
+        btn.classList.add("text-slate-400");
+    });
+
+    // activate selected button
+    const activeBtn = document.getElementById("btn-" + role);
+    if (activeBtn) {
+        activeBtn.classList.add("bg-blue-600", "text-white");
+        activeBtn.classList.remove("text-slate-400");
+    }
+}
+</script>
+
+</body>
+</html>

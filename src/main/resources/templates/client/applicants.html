@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Applicants | Vortex AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* 🎨 Premium Vortex Animations */
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .shimmer-text {
+            background: linear-gradient(90deg, #1e293b 25%, #3b82f6 50%, #1e293b 75%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(12deg); }
+            50% { transform: translateY(-10px) rotate(15deg); }
+        }
+        .animate-float-icon { animation: float 4s ease-in-out infinite; }
+
+        /* 🏆 The Bested Vortex Card */
+        .vortex-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vortex-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.05), transparent);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .vortex-card:hover {
+            transform: translateY(-12px);
+            border-color: #3b82f6;
+            box-shadow: 0 40px 80px -20px rgba(59, 130, 246, 0.15);
+        }
+
+        .vortex-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Animated Skill Tags */
+        .skill-tag {
+            transition: all 0.3s ease;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+        }
+
+        .vortex-card:hover .skill-tag {
+            background: rgba(59, 130, 246, 0.08);
+            border-color: rgba(59, 130, 246, 0.2);
+            color: #2563eb;
+            transform: scale(1.05);
+        }
+
+        .neural-bar {
+            position: absolute;
+            bottom: 0; left: 0; height: 3px; width: 0%;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            transition: width 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .vortex-card:hover .neural-bar { width: 100%; }
+
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-900 font-sans min-h-screen flex selection:bg-blue-100">
+
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+    <div th:replace="~{fragments/sidebar :: topNav}"></div>
+
+    <main class="flex-1 lg:ml-64 p-6 md:p-12 pt-28 space-y-12 mt-7 overflow-y-auto">
+        
+        <header class="max-w-6xl mx-auto">
+            <div class="flex items-center gap-3 mb-2">
+                <span class="h-[2px] w-8 bg-blue-600"></span>
+                <span class="text-[10px] font-black text-blue-600 uppercase tracking-[0.4em]">Applicant_Terminal</span>
+            </div>
+            <h1 class="text-4xl font-black tracking-tighter shimmer-text italic uppercase">Project Nodes</h1>
+            <p class="text-slate-500 font-medium max-w-lg mt-2">Monitor neural synchronization requests and manage talent acquisition.</p>
+        </header>
+
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 ">
+            
+            <div th:each="project : ${projects}" class="vortex-card rounded-[2.5rem] p-8 flex flex-col group p-5 rounded-[1.5rem] border border-slate-100 bg-white shadow-xl shadow-slate-400/70 text-blue-600 ">
+                
+                <div class="flex justify-between items-start mb-8 relative z-10">
+                    <div class="flex flex-col">
+                        <span class="text-[9px] uppercase font-black text-slate-400 tracking-widest mb-1">Node Status</span>
+                        <div class="flex items-center gap-2 px-3 py-1 bg-blue-50 border border-blue-100 rounded-full">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse"></span>
+                            <span th:text="${project.status}" class="text-[9px] font-black text-blue-600 uppercase tracking-tighter">OPEN</span>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-[9px] uppercase font-black text-slate-400 tracking-widest mb-1 block">Max Budget</span>
+                        <span class="text-slate-900 font-black text-xl tracking-tighter" th:text="'$' + ${project.budget}">$0.00</span>
+                    </div>
+                </div>
+
+                <div class="mb-6 relative z-10">
+                    <h2 class="text-2xl font-black text-slate-800 mb-3 tracking-tighter leading-none group-hover:text-blue-600 transition-colors" th:text="${project.title}">
+                        Project Title
+                    </h2>
+                    <p class="text-sm text-slate-500 font-medium leading-relaxed line-clamp-3 opacity-80 group-hover:opacity-100 transition-opacity" th:text="${project.description}">
+                        Project description text goes here...
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap gap-2 mb-10 relative z-10">
+                    <span th:each="skill : ${project.skills}" 
+                          th:text="${skill.name}"
+                          class="skill-tag text-[9px] font-black px-3 py-1.5 rounded-xl uppercase tracking-tighter">
+                        Java
+                    </span>
+                </div>
+
+                <div class="mt-auto pt-8 border-t border-slate-50 flex items-center justify-between relative z-10">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-slate-900 flex items-center justify-center text-white text-xs shadow-xl shadow-slate-200 group-hover:bg-blue-600 group-hover:rotate-[360deg] transition-all duration-700">
+                            <i class="fas fa-users-cog"></i>
+                        </div>
+                        <div>
+                            <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest leading-none">Review</p>
+                            <p class="text-[11px] font-bold text-slate-700">Incoming</p>
+                        </div>
+                    </div>
+                    
+                    <a th:href="@{applicants/{id}(id=${project.id})}" 
+                       class="px-6 py-3 bg-slate-900 text-white font-black rounded-2xl hover:bg-blue-600 transition-all text-[10px] uppercase tracking-widest shadow-lg shadow-slate-200 active:scale-95">
+                        Manage Node
+                    </a>
+                </div>
+
+                <div class="absolute -top-4 -right-4 p-8 opacity-[0.03] group-hover:opacity-15 transition-opacity animate-float-icon">
+                    <i class="fas fa-microchip text-8xl text-blue-600"></i>
+                </div>
+
+                <div class="neural-bar"></div>
+            </div>
+
+        </div>
+
+        <footer class="max-w-6xl mx-auto mt-16 pt-8 border-t border-slate-100">
+            <div class="flex items-center gap-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+                <p class="text-[9px] text-slate-400 font-black uppercase tracking-widest">System Status: Operational // Nexus Sync Active</p>
+            </div>
+        </footer>
+
+    </main>
+
+    <script th:src="@{/js/sidebar.js}"></script>
+</body>
+</html>

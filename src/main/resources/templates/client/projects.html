@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Registry | Vortex AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* 🎨 Custom Dashboard Animations */
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .shimmer-text {
+            background: linear-gradient(90deg, #1e293b 25%, #3b82f6 50%, #1e293b 75%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
+        }
+
+        /* Minimalist Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+        .project-table-card {
+            background: #ffffff;
+            border-radius: 2.5rem;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.04);
+            border-color: #cbd5e1 !important;
+            
+        }
+    </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-900 font-sans min-h-screen flex selection:bg-blue-100">
+
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+    <div th:replace="~{fragments/sidebar :: topNav}"></div>
+
+    <main class="flex-1 lg:ml-64 p-6 md:p-12 pt-28 space-y-12 mt-7 overflow-y-auto custom-scrollbar">
+        
+        <header class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 animate-[fadeIn_0.5s_ease-out]">
+            <div>
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="h-[2px] w-8 bg-blue-600"></span>
+                    <span class="text-[10px] font-black text-blue-600 uppercase tracking-[0.4em]">Registry_Management</span>
+                </div>
+                <h1 class="text-4xl font-black tracking-tighter shimmer-text italic uppercase">Project Registry</h1>
+                <p class="text-slate-500 font-medium">Manage and synchronize your active project nodes.</p>
+            </div>
+            
+            <a th:href="@{/client/project/create}" 
+               class="px-6 py-3 bg-slate-900 text-white font-black rounded-xl hover:bg-blue-600 transition-all text-[10px] uppercase tracking-widest shadow-lg shadow-slate-200">
+                <i class="fas fa-plus mr-2"></i> New Project
+            </a>
+        </header>
+        
+        <div th:replace="~{fragments/alert :: alert(${success}, ${danger})}"></div>
+
+        <div class="project-table-card overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-slate-60/50 border-b border-slate-100">
+                        <tr>
+                            <th class="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Project Info</th>
+                            <th class="px-6 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Tech Stack</th>
+                            <th class="px-6 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest text-center">Deadline</th>
+                            <th class="px-6 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Budget</th> 
+                            <th class="px-6 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Links</th>
+                            <th class="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest text-right">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="divide-y divide-slate-50">
+                        <tr th:each="project, iStat: ${projects}" class="group hover:bg-slate-50/50 transition-colors">
+                            
+                            <td class="px-8 py-6">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600 font-black text-xs border border-blue-100 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                                        <span th:text="${iStat.index + 1}">1</span>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-slate-800 text-sm" th:text="${project.title}">Project Title</div>
+                                        <div class="text-[11px] text-slate-400 mt-1 line-clamp-1 font-medium" th:text="${project.description}">Description...</div>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td class="px-6 py-6">
+                                <div class="flex flex-wrap gap-1.5 max-w-[200px]">
+                                    <span th:each="skill : ${project.skills}" 
+                                          th:text="${skill.name}"
+                                          class="px-2.5 py-1 text-[9px] font-black rounded-lg bg-blue-50 text-blue-600 border border-blue-100 uppercase tracking-tighter">
+                                    </span>
+                                </div>
+                            </td>
+
+                            <td class="px-6 py-6 text-center">
+                                <span class="text-xs font-bold text-slate-600"
+                                      th:text="${project.deadline != null ? #temporals.format(project.deadline, 'dd MMM yyyy') : '---'}">
+                                </span>
+                            </td>
+                            
+                            <td class="px-6 py-6">
+                                <div class="flex flex-col">
+                                    <span class="text-sm font-black text-slate-800" 
+                                          th:text="${project.budget != null ? '$' + #numbers.formatDecimal(project.budget, 0, 'COMMA', 2, 'POINT') : '$0.00'}">
+                                    </span>
+                                    <span class="text-[9px] text-slate-400 font-bold uppercase tracking-widest">USD</span>
+                                </div>
+                            </td>
+
+                            <td class="px-6 py-6">
+                                <div class="flex gap-2">
+                                    <a th:if="${project.githubRepo != null && !project.githubRepo.isEmpty()}"
+                                       th:href="${project.githubRepo}" target="_blank"
+                                       class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 text-slate-500 hover:bg-slate-900 hover:text-white transition-all">
+                                        <i class="fab fa-github text-xs"></i>
+                                    </a>
+
+                                    <a th:if="${project.liveUrl != null && !project.liveUrl.isEmpty()}"
+                                       th:href="${project.liveUrl}" target="_blank"
+                                       class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 text-slate-500 hover:bg-blue-600 hover:text-white transition-all">
+                                        <i class="fas fa-external-link-alt text-xs"></i>
+                                    </a>
+                                </div>
+                            </td>
+
+                            <td class="px-8 py-6 text-right">
+                                <div class="flex justify-end gap-2">
+                                    <a th:href="@{/client/project/edit/{id}(id=${project.id})}"
+                                       class="w-9 h-9 flex items-center justify-center rounded-xl bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white transition-all shadow-sm">
+                                        <i class="fas fa-edit text-xs"></i>
+                                    </a>
+
+                                    <button th:onclick="'deleteProject(' + ${project.id} + ')'"
+                                            class="w-9 h-9 flex items-center justify-center rounded-xl bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition-all shadow-sm">
+                                        <i class="fas fa-trash text-xs"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(projects)}">
+                            <td colspan="6" class="text-center py-20">
+                                <div class="flex flex-col items-center opacity-30">
+                                    <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mb-4">
+                                        <i class="fas fa-folder-open text-2xl text-slate-400"></i>
+                                    </div>
+                                    <p class="text-[10px] font-black uppercase tracking-[0.4em]">No Project Nodes Found</p>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <p class="text-center text-[9px] font-black text-slate-400 uppercase tracking-[0.3em]">
+            System Pulse: <span class="text-green-500 animate-pulse">Online</span> — Registry Synchronized
+        </p>
+
+    </main>
+
+    <script>
+    function deleteProject(id) {
+        if(confirm('Authorized Personnel Only: Confirm deletion of project node?')) {
+            window.location.href = 'project/delete/' + id;
+        }
+    }
+    </script>
+    <script th:src="@{/js/sidebar.js}"></script>
+    
+</body>
+</html>

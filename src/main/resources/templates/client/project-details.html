@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Details | Vortex AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+        @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+        .shimmer-text {
+            background: linear-gradient(90deg, #1e293b 25%, #3b82f6 50%, #1e293b 75%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
+        }
+    </style>
+</head>
+
+<body class="bg-[#f8fafc] text-slate-900 font-sans min-h-screen flex selection:bg-blue-100">
+
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+<div th:replace="~{fragments/sidebar :: topNav}"></div>
+
+<main class="flex-1 lg:ml-64 p-6 md:p-12 pt-28 space-y-12 mt-7">
+
+    <header class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 animate-[fadeIn_0.5s_ease-out]">
+        <div>
+            <div class="flex items-center gap-3 mb-2">
+                <a th:href="@{/client/dashboard}" class="text-slate-400 hover:text-blue-600 transition-colors">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                <span class="px-3 py-1 bg-blue-50 text-blue-600 text-[10px] font-black uppercase rounded-full border border-blue-100" 
+                      th:text="${project.status}">Active</span>
+            </div>
+            <h1 class="text-4xl font-black tracking-tighter shimmer-text" th:text="${project.title}">Project Intelligence</h1>
+            <p class="text-slate-500 font-medium">Project ID: <span class="font-mono text-xs" th:text="${'VRTX-' + project.id}">VRTX-001</span></p>
+        </div>
+        
+        <div class="flex gap-4">
+            <button class="px-6 py-3 bg-white border border-slate-200 text-slate-700 font-bold rounded-2xl hover:bg-slate-50 transition-all text-xs uppercase tracking-widest shadow-sm">
+                Edit Project
+            </button>
+            <button class="px-6 py-3 bg-red-500 text-white font-bold rounded-2xl hover:bg-red-600 transition-all text-xs uppercase tracking-widest shadow-lg shadow-red-200">
+                Close Brief
+            </button>
+        </div>
+    </header>
+
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white p-8 rounded-[2rem] border border-slate-100 shadow-xl shadow-slate-400/60 relative overflow-hidden group">
+            <p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1">Assigned Budget</p>
+            <h2 class="text-5xl font-black tracking-tighter text-slate-800" th:text="${'$' + project.budget}">$0</h2>
+            <div class="absolute -right-2 -bottom-2 opacity-5 text-6xl group-hover:scale-110 transition-transform">
+                <i class="fas fa-coins"></i>
+            </div>
+        </div>
+
+        <div class="bg-white p-8 rounded-[2rem] border border-slate-100 shadow-xl shadow-slate-400/60 relative overflow-hidden group">
+            <p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1">Time Remaining</p>
+            <h2 class="text-4xl font-black tracking-tighter text-slate-800" 
+                th:text="${#temporals.format(project.deadline, 'dd MMM yyyy')}">Deadline</h2>
+            <p class="mt-2 text-xs font-bold text-blue-600">Strict Schedule</p>
+        </div>
+
+        <div class="bg-slate-800 p-8 rounded-[2rem] shadow-2xl shadow-blue-900/20 relative overflow-hidden">
+            <p class="text-[11px] font-bold text-blue-400 uppercase tracking-widest mb-1">Total Proposals</p>
+            <h2 class="text-5xl font-black tracking-tighter text-white" th:text="${applicants.size()}">0</h2>
+            <i class="fas fa-users absolute -right-4 -top-4 text-9xl text-white opacity-10"></i>
+        </div>
+    </section>
+
+    <section class="grid xl:grid-cols-3 gap-10">
+        
+        <div class="xl:col-span-2 space-y-8">
+            <div class="bg-white p-10 rounded-[2.5rem] border border-slate-100 shadow-xl shadow-slate-400/60">
+                <h3 class="text-xl font-black tracking-tight flex items-center gap-3 mb-6">
+                    TECHNICAL BRIEF
+                    <span class="h-[2px] w-12 bg-blue-600"></span>
+                </h3>
+                <p class="text-slate-600 leading-relaxed font-medium text-lg" th:text="${project.description}">
+                    Project description goes here...
+                </p>
+                
+                <div class="mt-10 pt-10 border-t border-slate-50">
+                    <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-4">Required Skills</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-4 py-2 bg-slate-50 text-slate-700 text-xs font-black rounded-xl border border-slate-100">Java Spring</span>
+                        <span class="px-4 py-2 bg-slate-50 text-slate-700 text-xs font-black rounded-xl border border-slate-100">Tailwind CSS</span>
+                        <span class="px-4 py-2 bg-slate-50 text-slate-700 text-xs font-black rounded-xl border border-slate-100">PostgreSQL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="space-y-6">
+            <h3 class="text-xs font-black text-slate-400 uppercase tracking-[0.2em] px-4">Proposals Received</h3>
+            
+            <div class="bg-white p-5 rounded-[2rem] border border-slate-100 shadow-xl shadow-slate-400/60 min-h-[400px]">
+                <div th:each="app : ${applicants}" class="p-4 mb-4 rounded-2xl border border-slate-50 bg-slate-50/30 hover:bg-white hover:shadow-lg transition-all group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center font-black text-sm group-hover:bg-blue-600 transition-colors">
+                            <span th:text="${#strings.substring(app.freelancer.firstName, 0, 1)}">U</span>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-sm font-black text-slate-800" th:text="${app.freelancer.firstName + ' ' + app.freelancer.lastName}">User Name</h4>
+                            <p class="text-[10px] font-bold text-blue-600" th:text="${'$' + app.bidAmount}">$0.00</p>
+                        </div>
+                        <a th:href="@{/applications/{id}(id=${app.id})}" class="text-slate-300 hover:text-slate-900 transition-colors">
+                            <i class="fas fa-chevron-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div th:if="${#lists.isEmpty(applicants)}" class="py-20 text-center">
+                    <i class="fas fa-ghost text-4xl text-slate-100 mb-4"></i>
+                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Waiting for Signals</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<script th:src="@{/js/sidebar.js}"></script>
+</body>
+</html>

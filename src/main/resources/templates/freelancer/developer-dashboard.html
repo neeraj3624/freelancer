@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Workbench | Vortex AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        /* 🎨 Custom Dashboard Animations */
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .shimmer-text {
+            background: linear-gradient(90deg, #1e293b 25%, #3b82f6 50%, #1e293b 75%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
+        }
+
+        /* Minimalist Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+        /* Professional White Nexus Cards */
+        .nexus-card {
+            background: white;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nexus-card:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 25px 50px -12px rgba(59, 130, 246, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .skill-badge {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            color: #475569;
+            font-size: 9px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+    </style>
+</head>
+
+<body class="bg-[#f8fafc] text-slate-900 font-sans min-h-screen flex selection:bg-blue-100">
+
+    <div th:replace="~{fragments/dev-sidebar :: devSidebar}"></div>
+    <div th:replace="~{fragments/dev-sidebar :: topNav}"></div>
+
+    <main class="flex-1 lg:ml-64 p-6 md:p-12 pt-28 space-y-12 mt-7 flex flex-col items-center">
+        
+        <div class="w-full max-w-6xl space-y-12 animate-[fadeIn_0.5s_ease-out]">
+            
+            <header class="flex flex-col items-center text-center">
+                <h1 class="text-4xl font-black tracking-tighter shimmer-text uppercase italic">Developer Workbench</h1>
+                <p class="text-slate-500 font-medium mt-2">
+                    Welcome back, <span th:text="${currentUser.firstName}" class=" shimmer-text text-slate-900 underline decoration-blue-200 decoration-2">Developer</span>
+                </p>
+            </header>
+
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="nexus-card p-8 rounded-[2.5rem] border-l-4 border-blue-500">
+                    <p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1">Active Projects</p>
+                    <h2 class="text-5xl font-black tracking-tighter text-slate-800" th:text="${activeProjectsCount}">0</h2>
+                </div>
+
+                <div class="nexus-card p-8 rounded-[2.5rem] border-l-4 border-emerald-500">
+                    <p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1">Avg. Score</p>
+                    <h2 class="text-5xl font-black tracking-tighter text-slate-800" 
+                        th:text="${avgScore != null ? #numbers.formatDecimal(avgScore, 1, 1) + '%' : 'N/A'}">0%</h2>
+                </div>
+
+                <div class="nexus-card p-8 rounded-[2.5rem] border-l-4 border-purple-500">
+                    <p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1">Applications</p>
+                    <h2 class="text-5xl font-black tracking-tighter text-slate-800" th:text="${pendingAppsCount}">0</h2>
+                </div>
+
+                <div class="bg-slate-800 p-8 rounded-[2.5rem] shadow-2xl shadow-blue-900/20 relative overflow-hidden group">
+                    <div class="absolute -right-4 -top-4 opacity-10 group-hover:scale-110 transition-transform duration-700">
+                        <i class="fas fa-wallet text-7xl text-white"></i>
+                    </div>
+                    <p class="text-[11px] font-bold text-blue-400 uppercase tracking-widest mb-1">Total Earnings</p>
+                    <h2 class="text-5xl font-black tracking-tighter text-white" th:text="'$' + ${totalEarnings}">$0</h2>
+                    <p class="mt-4 text-blue-200/60 text-[10px] font-bold uppercase">Net Portfolio Value</p>
+                </div>
+            </section>
+
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-10">
+                
+                <div class="xl:col-span-8 space-y-6">
+                    <div class="flex items-center justify-between px-4">
+                        <h3 class="text-xl font-black tracking-tight flex items-center gap-3">
+                            PRIMARY DEPLOYMENTS
+                            <span class="h-[2px] w-12 bg-blue-600"></span>
+                        </h3>
+                    </div>
+
+                    <div th:each="project : ${activeProjects}" 
+                         class="nexus-card p-8 rounded-[2.5rem] group relative overflow-hidden mb-4">
+                        
+                        <div class="absolute -right-4 -top-4 opacity-[0.03] group-hover:opacity-10 transition-opacity">
+                            <i class="fas fa-microchip text-8xl"></i>
+                        </div>
+
+                        <div class="relative z-10 flex flex-col md:flex-row justify-between gap-8">
+                            <div class="space-y-4 flex-1">
+                                <div class="flex flex-wrap gap-2">
+                                    <span th:each="skill : ${project.skills}" 
+                                          th:text="${skill.name}"
+                                          class="px-3 py-1 rounded-lg skill-badge">SKILL</span>
+                                </div>
+                                <h4 class="text-2xl font-black text-slate-800 tracking-tight group-hover:text-blue-600 transition-colors" th:text="${project.title}">Project Title</h4>
+                                <p class="text-slate-500 text-sm leading-relaxed max-w-xl" th:text="${project.description}">Description...</p>
+                                
+                                <div class="flex items-center gap-6 pt-2">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fas fa-calendar-alt text-blue-500 text-xs"></i>
+                                        <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest" th:text="${project.deadline}">Deadline</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <i class="fas fa-shield-alt text-emerald-500 text-xs"></i>
+                                        <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Verified Client</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col justify-between items-end shrink-0 min-w-[120px]">
+                                <span class="text-3xl font-black text-slate-900 tracking-tighter" th:text="'$' + ${project.budget}">$0</span>
+                                <a th:href="@{/projects/workspace/{id}(id=${project.id})}" 
+                                   class="px-6 py-3 bg-slate-900 text-white text-[10px] font-black uppercase tracking-widest rounded-xl hover:bg-blue-600 transition-all shadow-lg shadow-slate-200">
+                                   Open Workspace
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div th:if="${#lists.isEmpty(activeProjects)}" class="text-center p-20 nexus-card rounded-[2.5rem] bg-slate-50/50 border-dashed border-slate-200">
+                        <i class="fas fa-terminal text-slate-200 text-4xl mb-4"></i>
+                        <p class="text-xs font-black text-slate-400 uppercase tracking-widest">Zero Outbound Deployments Detected</p>
+                    </div>
+                </div>
+
+                <div class="xl:col-span-4 space-y-6">
+                    <div class="flex items-center justify-between px-4">
+                        <h3 class="text-xs font-black text-slate-600 uppercase tracking-[0.2em]">Neural Feed</h3>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+                            <span class="text-[9px] font-bold text-red-500 uppercase">Live</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div th:each="noti : ${notifications}" 
+                             class="nexus-card p-6 rounded-[2rem] border-l-4 transition-all hover:bg-slate-50/50"
+                             th:styleappend="${noti.message.contains('Interview')} ? 'border-l-blue-500' : 'border-l-slate-200'">
+                            
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-[9px] font-black text-blue-600 uppercase tracking-tighter" th:text="${noti.statusSnapshot != null ? noti.statusSnapshot : 'Data Sync'}">Status</span>
+                                <span class="text-[9px] font-mono text-slate-400" th:text="${#temporals.format(noti.createdAt, 'HH:mm')}">Time</span>
+                            </div>
+                            
+                            <h5 class="text-[13px] font-bold text-slate-800 leading-snug mb-4" th:text="${noti.message}">Message</h5>
+                            
+                            <a th:href="@{${noti.link}}" 
+                               class="inline-flex items-center gap-2 text-[9px] font-black uppercase tracking-widest text-slate-400 hover:text-blue-600 transition-colors">
+                                Execute Command <i class="fas fa-arrow-right text-[8px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script th:src="@{/js/sidebar.js}"></script>
+</body>
+</html>
